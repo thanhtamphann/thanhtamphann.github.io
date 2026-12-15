@@ -84,7 +84,7 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 .skills div{border-left:3px solid var(--pink);padding-left:14px}
 .skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
-.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.tools{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
 .tool{font-size:14px;font-weight:700;letter-spacing:-.03em;padding:12px 0;display:grid;justify-items:center;gap:8px;border:1px solid #e2c5d4;border-radius:16px;background:white}
 .tool i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;font:bold 20px Arial}
 .tool img{width:34px;height:34px;object-fit:contain}
@@ -116,6 +116,24 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .pipeline li:not(:last-child):after{content:"\2193";left:16px;top:100%;font-size:20px}
 .flowhead{gap:8px}
 }
+.publish,.publish ul,.publish li,.publish h4{display:flex;align-items:center}
+.publish{margin-top:20px;gap:22px;background:white;border:1px solid #e2c5d4;border-radius:17px;padding:18px}
+.publish .finish,.publish h4,.publish ul{margin:0}
+.publish h4{gap:22px;font-size:18px;letter-spacing:-.04em}
+.publish h4:before{content:"\2192";font-size:24px;color:var(--blue)}
+.publish ul{gap:24px;margin-left:auto;list-style:none;padding:0}
+.publish li{gap:8px;font:bold 15px Arial}
+.publish svg{width:24px;height:24px}
+@media(max-width:980px){
+.tools{grid-template-columns:repeat(4,1fr)}
+.publish{flex-direction:column;gap:10px}
+.publish h4{flex-direction:column;gap:6px}
+.publish h4:before{content:"\2193";line-height:1}
+.publish ul{margin:6px 0 0;gap:18px}
+.publish li{flex-direction:column;font-size:13px}
+}
+@media(max-width:480px){.tool{font-size:12px}.tools{gap:5px}.publish ul{gap:12px}}
+@media(max-width:350px){.tools{grid-template-columns:repeat(3,1fr)}}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
 <header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
@@ -145,6 +163,7 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" onerror="this.hidden=true"><i aria-hidden="true" style="background:#242024">H</i>Higgsfield</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#128a70">G</i>ChatGPT</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
+<div class="tool"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0065a9" d="M23 2L1 22v3l3 2L30 8V5Z"/><path fill="#007acc" d="M23 30L1 10V7l3-2 26 19v3Z"/><path fill="#149cea" d="M23 2l7 3v22l-7 3Z"/></svg>VS Code</div>
 </div></div>
 <div class="workflow">
 <div class="flowhead"><h3>What I do</h3><span>End-to-end workflow automation</span></div>
@@ -154,7 +173,16 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M12 4v16 M2 15l4-5 6 7 M12 17l5-6 5 5 M16 8h1"/></svg><small>03</small><b>Storyboarding</b></li>
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v14H3z M16 10l6-4v12l-6-4 M9.5 8v8 M6 12h7"/></svg><small>04</small><b>AI Video Rendering</b></li>
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 8h18 M3 16h18 M8 4v4 M16 4v4 M8 16v4 M16 16v4 M9 12l2 2 4-4"/></svg><small>05</small><b>Editing &amp; Post-production</b></li>
-</ol><div class="finish">Finished Film &#10003;</div></div>
+</ol>
+<div class="publish">
+<div class="finish">Finished Film &#10003;</div>
+<h4>06 &nbsp; Auto-publish</h4>
+<ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866ff"/><path fill="white" d="M10 24V14H7v-4h3V8q0-6 7-5v3q-3-.4-3 2v2h3l-.6 4H14v10Z"/></svg>Facebook</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="4" width="24" height="16" rx="5" fill="#f03"/><path fill="white" d="M10 8l7 4-7 4Z"/></svg>YouTube</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path id="note" d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#21e4df" transform="translate(-.8 -.6)"/><use href="#note" x="1.6" y="1.2" style="filter:none" /><path d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#101018" style="filter:drop-shadow(.8px .6px #fe2c55)"/></svg>TikTok</li>
+</ul>
+</div></div>
 </section>
 <div class="band" aria-hidden="true"></div>
 <section class="line" id="work"><h2>Selected Work</h2><button class="pill" id="motion">Pause images Ⅱ</button></section>
