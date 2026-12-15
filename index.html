@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh Tam Phan Portfolio</title>
-<meta name="description" content="Phim ngắn, quảng cáo và hình ảnh sáng tạo của Thanh Tam Phan.">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh Tam Phan | Marketing &amp; AI Creator</title>
+<meta name="description" content="Short films, ads and visual campaigns by Thanh Tam Phan, a marketing and AI creator.">
 <style>
 :root{--ink:#211924;--blue:#303be3;--pink:#ff88c6;--light:#fff4f8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--light);font:16px Arial,sans-serif}
@@ -54,18 +54,38 @@ video{display:block;max-height:none;background:transparent;height:auto;object-fi
 }
 #new-videos{scroll-margin-top:24px}#lead{width:min(100%,520px,70svh);justify-self:center;aspect-ratio:1}
 @media(max-width:760px){#lead{width:min(95%,480px)}}
+header{grid-template-columns:47% 50%;padding:36px 0 46px}
+header>div{min-width:0}
+header small{font:700 clamp(17px,1.75vw,25px) Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
+header p{margin-bottom:15px}
+#contact{font:15px Arial,sans-serif;max-width:420px;margin:0 0 22px}
+#contact a{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:6px;padding:10px 0;border-top:1px solid #e8c8d7;min-height:42px}
+#contact b{color:var(--blue);font-size:14px}
+#contact span{overflow-wrap:anywhere}
+#contact a:after{content:"↗";color:#bb195f;font-size:18px;font-weight:bold}
+#contact a:hover span,#contact a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+#contact a:last-child{border-bottom:1px solid #e8c8d7}
+@media(max-width:900px){#contact{font-size:14px}#contact a{grid-template-columns:70px 1fr auto}}
+@media(max-width:760px){header{padding:24px 0 32px}#contact{max-width:none}#contact a{min-height:44px}}
+@media(max-width:400px){#contact{font-size:13px}#contact a{grid-template-columns:64px 1fr auto;gap:4px}#contact b{font-size:13px}}
 </style>
-<nav id="top"><a href="#top">TTP✳</a><a href="#work">Dự án</a><a href="#photos">Ảnh</a><a href="#about">Về mình</a><a class="pill" href="https://github.com/thanhtamphann">GitHub ↗</a></nav>
-<header><div><small><span class="star">✳</span> Creative marketing & communications</small>
+<nav id="top"><a href="#top">TTP✳</a><a href="#work">Work</a><a href="#photos">Images</a><a href="#about">About</a><a class="pill" href="https://github.com/thanhtamphann">GitHub ↗</a></nav>
+<header><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
 <h1>Thanh <br><span>Tam<svg viewBox="0 0 260 24"><path d="M5 18 Q120 -4 253 12 Q175 11 77 21" fill="none" stroke="#ff539f" stroke-width="6" stroke-linecap="round"/></svg></span> Phan</h1>
-<p>Mình là Tâm. Mình kể chuyện thương hiệu qua hình ảnh, từ một tấm poster đến những thước phim ngắn.</p>
-<a href="#work" class="pill">Xem dự án　↓</a></div><figure id="lead"></figure></header>
+<p>I tell brand stories through posters, video ads and AI-assisted short films.</p>
+<address id="contact" aria-label="Contact Thanh Tam Phan">
+<a href="mailto:thanhtamphannforwork@gmail.com"><b>Email</b><span>thanhtamphannforwork@gmail.com</span></a>
+<a href="tel:+84971755115"><b>Call</b><span>0971 755 115</span></a>
+<a href="https://zalo.me/0971755115" target="_blank" rel="noopener noreferrer"><b>Zalo</b><span>0971 755 115</span></a>
+<a href="https://t.me/thanhtamphann" target="_blank" rel="noopener noreferrer"><b>Telegram</b><span>@thanhtamphann</span></a>
+</address>
+<a href="#work" class="pill">View work　↓</a></div><figure id="lead"></figure></header>
 <div class="band" aria-hidden="true"></div>
-<section class="line" id="work"><h2>Dự án của mình</h2><button class="pill" id="motion">Tạm dừng ảnh Ⅱ</button></section>
+<section class="line" id="work"><h2>Selected Work</h2><button class="pill" id="motion">Pause images Ⅱ</button></section>
 <main></main>
-<div class="end"><aside id="about"><h2>Chào bạn,<br>mình là Tâm!</h2><p>Mình làm marketing và truyền thông sáng tạo. Mình thích đặt những thứ quen thuộc vào một bối cảnh bất ngờ. Một lát bánh mì trở thành hòn đảo. Một chiếc máy bay giấy đưa người xem từ ngôi làng nhỏ đến cả một thành phố.</p></aside></div>
-<footer><span>© 2026 Thanh Tam Phan</span><a href="#top">Về đầu trang ↑</a></footer>
-<dialog aria-label="Ảnh phóng lớn"><div class="line"><button aria-label="Ảnh trước">←</button><span></span><button aria-label="Ảnh sau">→</button><button aria-label="Đóng">×</button></div><img alt=""></dialog>
+<div class="end"><aside id="about"><h2>Hi, I’m<br>Thanh Tam!</h2><p>I work in marketing and creative communications. My favorite stories start with something familiar in an unexpected setting. A slice of bread becomes an island. A paper plane takes you from a tiny village to a bustling city.</p></aside></div>
+<footer><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Image viewer"><div class="line"><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button><button aria-label="Close">×</button></div><img alt=""></dialog>
 <script>
 const movies=[[51, 720, 720, 30], [19, 854, 480, 30], [76, 960, 540, 30], [33, 640, 640, 10], [58, 640, 640, 12], [85, 540, 540, 30], [94, 960, 540, 108], [61, 854, 480, 30], [99, 640, 640, 10], [57, 854, 480, 12], [5, 640, 640, 12], [101, 640, 640, 15], [105, 540, 960, 15], [106, 540, 960, 38], [109, 540, 960, 117], [110, 540, 960, 20], [111, 540, 960, 31], [112, 538, 960, 92], [113, 540, 960, 20], [107, 360, 640, 587], [108, 360, 640, 1449], [103, 854, 480, 15], [45, 854, 480, 12], [30, 854, 480, 15], [75, 960, 540, 12], [52, 854, 480, 30], [90, 854, 480, 12], [44, 854, 480, 12], [32, 960, 540, 10], [63, 540, 960, 15], [38, 540, 960, 45], [29, 540, 960, 41], [27, 540, 960, 45], [2, 540, 960, 10], [13, 540, 960, 8], [42, 540, 960, 20], [3, 960, 540, 15], [10, 960, 540, 12], [73, 960, 540, 30], [17, 960, 540, 30], [12, 854, 480, 20], [1, 960, 540, 15], [79, 960, 540, 30], [91, 854, 480, 15], [4, 540, 960, 30], [34, 540, 960, 32], [55, 496, 864, 8], [21, 540, 960, 45], [50, 854, 480, 15], [88, 854, 480, 12], [70, 854, 480, 15], [20, 854, 480, 12], [35, 960, 540, 30], [77, 854, 480, 15], [80, 854, 480, 12], [28, 640, 640, 15], [6, 640, 640, 12], [83, 540, 960, 15], [22, 540, 960, 30], [43, 540, 960, 45], [18, 540, 960, 10], [71, 854, 480, 30], [62, 960, 540, 12], [7, 960, 540, 30], [25, 854, 480, 12], [41, 640, 640, 15], [24, 640, 640, 12], [59, 720, 720, 18], [40, 540, 960, 37], [49, 540, 960, 39], [11, 540, 960, 30], [102, 854, 480, 30], [65, 960, 540, 60], [82, 960, 540, 19], [87, 854, 480, 12], [60, 720, 720, 15], [72, 640, 640, 30], [14, 540, 960, 30], [54, 496, 864, 7], [39, 540, 960, 45], [31, 960, 540, 60], [74, 864, 496, 12], [84, 960, 540, 43], [81, 854, 480, 8], [46, 854, 480, 30], [68, 640, 640, 10], [36, 496, 864, 15], [37, 540, 960, 45], [23, 540, 960, 45], [47, 480, 854, 20]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
 const $=s=>document.querySelector(s),box=$('dialog'),main=$('main'),motion=$('#motion');
@@ -88,10 +108,10 @@ function film([id,w,h,d],i){
 film(movies[0],0);
 function gallery(ids,index){
  const row=document.createElement('div');row.className='gallery';if(index===0)row.id='photos';
- row.innerHTML='<div class="rail"></div><button class="move left" aria-label="Cuộn trái">←</button><button class="move right" aria-label="Cuộn phải">→</button>';
+ row.innerHTML='<div class="rail"></div><button class="move left" aria-label="Scroll left">←</button><button class="move right" aria-label="Scroll right">→</button>';
  const rail=row.firstChild;
  for(const [id,w,h] of ids){
-  const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" width="'+w+'" height="'+h+'" style="width:calc(clamp(200px,24vw,340px) * '+(w/h)+');aspect-ratio:'+w+'/'+h+'" src="p'+id+'.webp" alt="Tác phẩm '+id+'">';
+  const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" width="'+w+'" height="'+h+'" style="width:calc(clamp(200px,24vw,340px) * '+(w/h)+');aspect-ratio:'+w+'/'+h+'" src="p'+id+'.webp" alt="Artwork '+id+'">';
   btn.onclick=()=>{current=pictures.findIndex(p=>p[0]===id);render();box.showModal();check()};rail.append(btn)
  }
  main.append(row);
@@ -119,12 +139,12 @@ groups.forEach((size,i)=>{
  }
  main.append(part);gallery(pictures.slice(Math.floor(i*pictures.length/groups.length),Math.floor((i+1)*pictures.length/groups.length)),i)
 });
-function render(){const id=pictures[current][0];$('dialog img').src='p'+id+'.webp';$('dialog img').alt='Tác phẩm '+id;$('dialog span').textContent=(current+1)+' / '+pictures.length}
+function render(){const id=pictures[current][0];$('dialog img').src='p'+id+'.webp';$('dialog img').alt='Artwork '+id;$('dialog span').textContent=(current+1)+' / '+pictures.length}
 function step(d){current=(current+d+pictures.length)%pictures.length;render()}
 box.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>i===2?box.close():step(i?1:-1));
 box.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
 box.onclose=()=>check();
-function setLabel(){motion.textContent=paused?'Chạy ảnh ▶':'Tạm dừng ảnh Ⅱ'}
+function setLabel(){motion.textContent=paused?'Play images ▶':'Pause images Ⅱ'}
 setLabel();motion.onclick=()=>{paused=!paused;if(!paused)for(const r of rails)r.passes=0;setLabel()};
 let last=0;
 const visible=new Set();
