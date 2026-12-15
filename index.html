@@ -64,7 +64,12 @@ header p{margin-bottom:15px}
 #contact span{overflow-wrap:anywhere}
 #contact a:after{content:"↗";color:#bb195f;font-size:18px;font-weight:bold}
 #contact a:hover span,#contact a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
-#contact a:last-child{border-bottom:1px solid #e8c8d7}
+#contact .quick{display:flex;gap:12px;border-top:1px solid #e8c8d7;padding-top:14px}
+#contact .quick a{display:grid;place-items:center;grid-template-columns:1fr;border:0;padding:0;width:46px;height:46px;border-radius:50%;background:#17965e}
+#contact .quick a:nth-child(2){background:#0567ea}
+#contact .quick a:last-child{background:#209dd9}
+#contact .quick a:after{content:none}
+#contact .quick a:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:900px){#contact{font-size:14px}#contact a{grid-template-columns:70px 1fr auto}}
 @media(max-width:760px){header{padding:24px 0 32px}#contact{max-width:none}#contact a{min-height:44px}}
 @media(max-width:400px){#contact{font-size:13px}#contact a{grid-template-columns:64px 1fr auto;gap:4px}#contact b{font-size:13px}}
@@ -75,9 +80,11 @@ header p{margin-bottom:15px}
 <p>I tell brand stories through posters, video ads and AI-assisted short films.</p>
 <address id="contact" aria-label="Contact Thanh Tam Phan">
 <a href="mailto:thanhtamphannforwork@gmail.com"><b>Email</b><span>thanhtamphannforwork@gmail.com</span></a>
-<a href="tel:+84971755115"><b>Call</b><span>0971 755 115</span></a>
-<a href="https://zalo.me/0971755115" target="_blank" rel="noopener noreferrer"><b>Zalo</b><span>0971 755 115</span></a>
-<a href="https://t.me/thanhtamphann" target="_blank" rel="noopener noreferrer"><b>Telegram</b><span>@thanhtamphann</span></a>
+<div class="quick">
+<a href="tel:+84971755115" aria-label="Call" title="Call"><svg aria-hidden="true" width="25" viewBox="0 0 24 24"><path fill="white" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg></a>
+<a href="https://zalo.me/0971755115" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><svg aria-hidden="true" width="40" viewBox="0 0 24 24"><path fill="white" d="M12 2C-1 2-1 14 4 17L2 21l6-2C25 23 28 2 12 2Z"/><text x="12" y="13.6" text-anchor="middle" fill="#0567ea" style="font:bold 8px Arial;letter-spacing:-.4px">Zalo</text></svg></a>
+<a href="https://t.me/thanhtamphann" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg aria-hidden="true" width="25" viewBox="0 0 24 24"><path fill="white" d="M2 10.8 21 3q1.4-.5 1 1.4l-3 15q-.3 1.5-2 .5l-7-5q-.9-.7.2-1.7L18 6.7q.5-.6-.4-.2L7.5 13q-.8.5-2 .1L2 12q-1.5-.5 0-1.2"/></svg></a>
+</div>
 </address>
 <a href="#work" class="pill">View work　↓</a></div><figure id="lead"></figure></header>
 <div class="band" aria-hidden="true"></div>
