@@ -233,12 +233,18 @@ figure video{object-fit:contain}
  #work .highlights figure:first-child{grid-column:1/-1}
  #work .jump:before,#work .jump:after{display:none}
 }
-.workhead,.decknav{display:flex;align-items:center;gap:8px}
-.workhead{justify-content:space-between;flex-wrap:wrap}
-.decknav button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:24px;border:1px solid #d6b5cb;background:white;color:var(--ink);font:bold 23px Arial}
-.decknav .reset{font:bold 14px Arial;padding:0 16px;background:#ffdaed;color:#8c1149}
-.decknav button:hover,.decknav button:focus-visible{color:white;background:var(--blue)}
-.decknav .reset.away{background:#303be3;color:white}
+.decknav{position:relative;width:min(100%,calc(148svh + 32px));margin-inline:auto;--size:52px;--edge:max(calc(-4.5vw + 7px),-68px)}
+.decknav>button{position:absolute;top:50%;transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;background:var(--blue);color:white;border:2px solid white;box-shadow:0 3px 12px #16124d38;touch-action:manipulation}
+.decknav>button svg{width:55%;height:55%;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.decknav>.prev{left:var(--edge)}
+.decknav>.next{right:var(--edge)}
+.decknav>button:hover{background:#202895}
+.decknav>button:focus-visible{outline:3px solid #ed3496;outline-offset:2px}
+.decknav>button:active{transform:translateY(-50%) scale(.94)}
+#work .reset{border-radius:30px;padding:9px 14px;font:bold 13px Arial;background:var(--blue);color:white}
+#work .reset:not(.away){display:none}
+@media(max-width:1150px){.decknav{--size:46px}}
+@media(max-width:760px){.decknav{max-width:480px;--size:44px;--edge:max(calc(-4.5vw + 5px),-52px)}}
 .stage{width:min(100%,calc(148svh + 32px));margin:auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .stage img{pointer-events:none;-webkit-user-drag:none}
 .stage.dragging .preview{cursor:grabbing}
@@ -250,10 +256,6 @@ figure video{object-fit:contain}
 }
 @media(max-width:760px){
  .stage{max-width:480px}
- .decknav{gap:5px}
- .decknav button{min-width:39px;height:39px}
- .decknav .reset{font-size:12px;padding:0 10px}
- #work .workhead{row-gap:14px}
  #work .stage .highlights figure:first-child{max-width:calc(var(--weight) * 56svh);justify-self:center}
 }
 @media(max-width:540px){#work .workhead{justify-content:center}.workhead h2{width:100%;text-align:center}}
@@ -308,15 +310,15 @@ figure video{object-fit:contain}
 </section>
 <div class="band" aria-hidden="true"></div>
 <section class="line" id="work"><div class="workhead"><h2>Selected Work</h2>
+</div>
 <div class="decknav">
-<button aria-label="Previous featured video" class="prev" aria-controls="featured">&#8592;</button>
-<button class="reset" aria-label="Restore featured trio" title="Restore featured trio" aria-controls="featured">Featured</button>
-<button aria-label="Next featured video" class="next" aria-controls="featured">&#8594;</button>
-</div></div>
+<button aria-label="Previous featured video" class="prev" aria-controls="featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
 <div class="stage" role="region" aria-roledescription="carousel" aria-label="Featured videos">
 <div id="featured" class="filmrow highlights" role="group" aria-label="Featured videos"></div>
 </div>
-<div class="jump" aria-label="Browse work"><a href="#creative">Creative</a><a href="#films">Films</a><a href="#ads">Product Ads</a><a href="#photos">Images</a></div></section>
+<button aria-label="Next featured video" class="next" aria-controls="featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div class="jump" aria-label="Browse work"><button class="reset" aria-label="Restore featured trio" aria-controls="featured">Back to picks</button><a href="#creative">Creative</a><a href="#films">Films</a><a href="#ads">Product Ads</a><a href="#photos">Images</a></div></section>
 <main></main><section class="line" id="photos"><h2>Images</h2><button class="pill" id="motion">Pause images</button></section>
 
 <footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
@@ -609,7 +611,7 @@ new IntersectionObserver(([e])=>e.target.classList.toggle('running',e.isIntersec
 document.addEventListener('visibilitychange',check);
 document.addEventListener('fullscreenchange',check);
 window.addEventListener('pageshow',check);
-const stage=$('.stage'),track=$('#featured'),nav=$('.decknav'),restore=nav.querySelector('.reset');
+const stage=$('.stage'),track=$('#featured'),nav=$('.decknav'),restore=$('#work .reset');
 const deck=[...featured,...collections.flat(3)];
 const slots=Array.from(track.children,fig=>fig.entry);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -637,7 +639,7 @@ function shiftDeck(step){
  });
  track.style.setProperty('--sum',sum);
  restore.classList.toggle('away',offset!==0);
- restore.textContent=offset?'Back to picks':'Featured';
+
  if(!reduced.matches){
   track.getAnimations().forEach(a=>a.cancel());
   track.animate([{transform:'translateX('+Math.sign(step)*34+'px)',opacity:.66},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})
