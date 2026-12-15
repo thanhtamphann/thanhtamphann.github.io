@@ -218,6 +218,21 @@ figure video{object-fit:contain}
 @media(max-width:760px){#player{width:min(92vw,calc(76dvh * var(--ratio)));border-radius:13px}}
 @media(max-height:460px){#player .dismiss{bottom:auto;top:0;right:-47px}#player{width:min(calc(100vw - 112px),calc(75dvh * var(--ratio)))}}
 @media(prefers-reduced-motion:no-preference){#player[open]{animation:revealPlayer .18s ease-out}@keyframes revealPlayer{from{transform:scale(.95);opacity:.35}to{transform:scale(1);opacity:1}}}
+#work{flex-direction:column;align-items:stretch;gap:24px;padding-bottom:0}
+#work .highlights{--gap:16px;width:min(100%,calc(148svh + 32px));margin-inline:auto}
+#work .jump{align-items:center;justify-content:center;padding:4px 0 0}
+#work .jump:before,#work .jump:after{content:"";height:1px;background:#e2c5d4;flex:1;margin-inline:8px}
+#work .preview{box-shadow:0 4px 14px #26112912}
+#work .preview img{object-fit:contain}
+#work .preview:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(min-width:761px){.filmrow.pair{width:min(100%,calc(90svh + 16px))}}
+@media(max-width:760px){
+ #work{gap:16px}
+ #work .highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px}
+ #work .highlights figure{width:100%}
+ #work .highlights figure:first-child{grid-column:1/-1}
+ #work .jump:before,#work .jump:after{display:none}
+}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
 <header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
@@ -268,7 +283,9 @@ figure video{object-fit:contain}
 </ol></div>
 </section>
 <div class="band" aria-hidden="true"></div>
-<section class="line" id="work"><h2>Selected Work</h2><div class="jump" aria-label="Browse work"><a href="#creative">Creative</a><a href="#films">Films</a><a href="#ads">Product Ads</a><a href="#photos">Images</a></div></section>
+<section class="line" id="work"><h2>Selected Work</h2>
+<div class="filmrow highlights" role="group" aria-label="Featured videos"></div>
+<div class="jump" aria-label="Browse work"><a href="#creative">Creative</a><a href="#films">Films</a><a href="#ads">Product Ads</a><a href="#photos">Images</a></div></section>
 <main></main><section class="line" id="photos"><h2>Images</h2><button class="pill" id="motion">Pause images</button></section>
 
 <footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
@@ -315,7 +332,7 @@ function gallery(ids,index,part){
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
  row.querySelectorAll('.move').forEach((btn,i)=>btn.onclick=()=>{hold();rec.dir=i?1:-1;rail.scrollBy({left:rec.dir*rail.clientWidth*.65,behavior:'smooth'})});rails.push(rec)
 }
-const collections=[[[1, [72, 49]], [27, 38], [[43, 53], 73], [56, 85, 64], [22, [51, 28]], [10, 11, 3], [[26, 24], 9], [46, 78, 60], [5, 25, 76], [4, 65, 75], [36, 23], [41, 33, 40], [67, 66, 55]], [[37, [81, 74]], [19, 20, 14], [17, 39, 63], [12, 13, 18], [[21, 7], 82], [86, 89, 29], [52, 57, 2], [15, 16, 8]], [[34, 58, 69], [47, 77, 44], [31, 32, 35], [68, 70, 87], [59, 80, 48], [61, 71], [84, 6], [[42, 50], 54], [45, 30, 88], [62, 83, 79]]];
+const collections=[[[1, 49], [27, 38], [[43, 53], 73], [56, 85, 64], [22, [51, 28]], [10, 11, 3], [[26, 24], 9], [46, 78, 60], [5, 25, 76], [4, 75], [36, 23], [41, 33, 40], [67, 66, 55]], [[37, [81, 74]], [19, 20, 14], [17, 39, 63], [12, 18], [[21, 7], 82], [86, 89, 29], [52, 57, 2], [15, 16, 8]], [[34, 58], [47, 77, 44], [31, 32, 35], [68, 70, 87], [59, 80, 48], [61, 71], [84, 6], [[42, 50], 54], [45, 30, 88], [62, 83, 79]]];
 const labels=[['creative','Creative','&#10035;'],['films','Films','&#9654;'],['ads','Product Ads','&#10022;']];
 function ratio(n){return movies[n][1]/movies[n][2]}
 function tile(n){
@@ -326,13 +343,14 @@ function tile(n){
 }
 const breaks=[[3,6,10],[2,5],[2,6]];
 let galleryIndex=0;
+for(const n of [65,13,69])$('#work .highlights').append(tile(n));
 collections.forEach((rows,i)=>{
  const [id,title,mark]=labels[i];
  const part=document.createElement('section');part.className='reels';part.id=id;
  part.innerHTML='<div class="chapter"><span aria-hidden="true" class="mark">'+mark+'</span><h3>'+title+'</h3><span class="rule"></span><span class="count">'+rows.flat(2).length+' videos</span></div>';
  for(const [pos,cells] of rows.entries()){
   const row=document.createElement('div');row.className='filmrow';
-  if(cells.every(n=>!Array.isArray(n)&&ratio(n)<.8))row.classList.add('portraits');
+  if(cells.every(n=>!Array.isArray(n)&&ratio(n)<.8)){row.classList.add('portraits');if(cells.length===2)row.classList.add('pair')}
   for(const cell of cells){
    if(!Array.isArray(cell)){row.append(tile(cell));continue}
    row.classList.add('feature');
