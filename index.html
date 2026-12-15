@@ -42,6 +42,11 @@ nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;
 @media(max-width:450px){.tall{grid-column:span 6;width:min(82vw,355px);justify-self:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band span{animation:none}}
 @media(max-width:365px){nav a:last-child{display:none}}
+header figure{padding:0!important;border:0;border-radius:17px;box-shadow:5px 6px 0 #ff96ca;overflow:hidden}
+video{display:block;max-height:none;background:transparent;height:auto;object-fit:contain}
+.reels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.reels figure{flex:none;max-width:100%;width:min(var(--size),var(--cap));margin:0!important}
+@media(max-width:760px){.reels{gap:12px}.reels figure{width:min(100%,var(--cap))!important}}
 </style>
 <nav id="top"><a href="#top">TTP✳</a><a href="#work">Dự án</a><a href="#photos">Ảnh</a><a href="#about">Về mình</a><a class="pill" href="https://github.com/thanhtamphann">GitHub ↗</a></nav>
 <header><div><small><span class="star">✳</span> Creative marketing & communications</small>
@@ -55,17 +60,22 @@ nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;
 <footer><span>© 2026 Thanh Tam Phan</span><a href="#top">Về đầu trang ↑</a></footer>
 <dialog aria-label="Ảnh phóng lớn"><div class="line"><button aria-label="Ảnh trước">←</button><span></span><button aria-label="Ảnh sau">→</button><button aria-label="Đóng">×</button></div><img alt=""></dialog>
 <script>
-const movies=[[103, 854, 480, 15], [92, 640, 640, 10], [45, 854, 480, 12], [63, 540, 960, 15], [38, 540, 960, 45], [29, 540, 960, 41], [28, 640, 640, 15], [3, 960, 540, 15], [10, 960, 540, 12], [56, 854, 480, 15], [27, 540, 960, 45], [4, 540, 960, 30], [34, 540, 960, 32], [6, 640, 640, 12], [50, 854, 480, 15], [71, 854, 480, 30], [41, 640, 640, 15], [55, 496, 864, 8], [21, 540, 960, 45], [83, 540, 960, 15], [5, 640, 640, 12], [24, 640, 640, 12], [97, 960, 540, 15], [59, 720, 720, 18], [22, 540, 960, 30], [43, 540, 960, 45], [18, 540, 960, 10], [101, 640, 640, 15], [102, 854, 480, 30], [9, 960, 540, 12], [31, 960, 540, 60], [40, 540, 960, 37], [49, 540, 960, 39], [11, 540, 960, 30], [74, 864, 496, 12], [30, 854, 480, 15], [16, 960, 540, 12], [73, 960, 540, 30], [86, 540, 960, 15], [14, 540, 960, 30], [54, 496, 864, 7], [17, 960, 540, 30], [88, 854, 480, 12], [48, 640, 640, 30], [70, 854, 480, 15], [98, 480, 854, 15], [39, 540, 960, 45], [36, 496, 864, 15], [62, 960, 540, 12], [7, 960, 540, 30], [65, 960, 540, 60], [51, 720, 720, 30], [37, 540, 960, 45], [23, 540, 960, 45], [47, 480, 854, 20], [60, 720, 720, 15], [95, 960, 540, 30], [100, 960, 540, 12], [64, 960, 540, 30], [2, 540, 960, 10], [13, 540, 960, 8], [75, 960, 540, 12], [69, 854, 480, 30], [12, 854, 480, 20], [1, 960, 540, 15], [42, 540, 960, 20], [104, 640, 640, 15], [99, 640, 640, 10], [61, 854, 480, 30], [20, 854, 480, 12], [35, 960, 540, 30], [94, 960, 540, 108], [72, 640, 640, 30], [67, 960, 540, 12], [25, 854, 480, 12], [82, 960, 540, 19], [85, 960, 540, 30], [87, 854, 480, 12], [84, 960, 540, 43], [15, 640, 640, 12], [53, 720, 720, 15], [8, 960, 540, 43], [52, 854, 480, 30], [90, 854, 480, 12], [68, 640, 640, 10], [96, 960, 540, 12], [79, 960, 540, 30], [77, 854, 480, 15], [76, 960, 540, 30], [33, 640, 640, 10], [80, 854, 480, 12], [58, 640, 640, 12], [57, 854, 480, 12], [19, 854, 480, 30], [89, 854, 480, 12], [93, 854, 480, 12], [78, 854, 480, 60], [26, 960, 540, 12], [81, 854, 480, 8], [46, 854, 480, 30], [44, 854, 480, 12], [32, 960, 540, 10], [91, 854, 480, 15]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
+const movies=[[57, 854, 480, 12], [19, 854, 480, 30], [76, 960, 540, 30], [33, 640, 640, 10], [58, 640, 640, 12], [85, 540, 540, 30], [94, 960, 540, 108], [61, 854, 480, 30], [99, 640, 640, 10], [51, 720, 720, 30], [5, 640, 640, 12], [101, 640, 640, 15], [103, 854, 480, 15], [45, 854, 480, 12], [30, 854, 480, 15], [16, 960, 540, 12], [75, 960, 540, 12], [69, 854, 480, 30], [52, 854, 480, 30], [90, 854, 480, 12], [44, 854, 480, 12], [32, 960, 540, 10], [63, 540, 960, 15], [38, 540, 960, 45], [29, 540, 960, 41], [27, 540, 960, 45], [2, 540, 960, 10], [13, 540, 960, 8], [42, 540, 960, 20], [3, 960, 540, 15], [10, 960, 540, 12], [73, 960, 540, 30], [17, 960, 540, 30], [12, 854, 480, 20], [1, 960, 540, 15], [96, 960, 540, 12], [79, 960, 540, 30], [91, 854, 480, 15], [4, 540, 960, 30], [34, 540, 960, 32], [55, 496, 864, 8], [21, 540, 960, 45], [56, 854, 480, 15], [50, 854, 480, 15], [88, 854, 480, 12], [70, 854, 480, 15], [20, 854, 480, 12], [35, 960, 540, 30], [77, 854, 480, 15], [80, 854, 480, 12], [92, 640, 640, 10], [28, 640, 640, 15], [6, 640, 640, 12], [83, 540, 960, 15], [22, 540, 960, 30], [43, 540, 960, 45], [18, 540, 960, 10], [71, 854, 480, 30], [97, 960, 540, 15], [62, 960, 540, 12], [7, 960, 540, 30], [67, 960, 540, 12], [25, 854, 480, 12], [89, 854, 480, 12], [93, 854, 480, 12], [41, 640, 640, 15], [24, 640, 640, 12], [59, 720, 720, 18], [40, 540, 960, 37], [49, 540, 960, 39], [11, 540, 960, 30], [86, 540, 960, 15], [102, 854, 480, 30], [9, 960, 540, 12], [65, 960, 540, 60], [95, 960, 540, 30], [82, 960, 540, 19], [87, 854, 480, 12], [78, 854, 480, 60], [26, 960, 540, 12], [48, 640, 640, 30], [60, 720, 720, 15], [72, 640, 640, 30], [14, 540, 960, 30], [54, 496, 864, 7], [98, 480, 854, 15], [39, 540, 960, 45], [31, 960, 540, 60], [74, 864, 496, 12], [100, 960, 540, 12], [64, 960, 540, 30], [84, 960, 540, 43], [8, 960, 540, 43], [81, 854, 480, 8], [46, 854, 480, 30], [15, 640, 640, 12], [53, 720, 720, 15], [68, 640, 640, 10], [36, 496, 864, 15], [37, 540, 960, 45], [23, 540, 960, 45], [47, 480, 854, 20]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
 const $=s=>document.querySelector(s),box=$('dialog'),main=$('main'),motion=$('#motion');
 $('.band').innerHTML=('<span>'+['Art Direction','Social Media','AI Visuals','Video Ads','Creative Marketing'].map(x=>x+'<b>✳</b>').join('')+'</span>').repeat(4);
 let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rails=[],frames=[],locked=false;
 function film([id,w,h,d],i){
  const el=document.createElement('video');
- el.dataset.src='v'+id+'.mp4';el.muted=true;el.defaultMuted=true;el.loop=true;el.playsInline=true;el.controls=true;el.preload='none';el.style.aspectRatio=w+'/'+h;
+ el.dataset.src='v'+id+'.mp4';el.muted=true;el.defaultMuted=true;el.loop=false;el.playsInline=true;el.controls=true;el.preload="none";el.style.aspectRatio=w+'/'+h;
  const num=String(i+1).padStart(2,'0');el.setAttribute('aria-label','Video '+num);
- const fig=i?document.createElement('figure'):$('#lead');if(i)fig.className=w/h>=1?'wide':'tall';
- fig.append(el);const label=document.createElement('figcaption');
- label.innerHTML=i?'N° '+num+'　/　'+d+' s':'<span>01 / Sau ống kính</span><span>▶ '+d+' s</span>';fig.append(label);frames.push(el);return fig
+ const fig=i?document.createElement('figure'):$('#lead');
+ fig.append(el);frames.push(el);
+ el.plays=0;el.saved=0;
+ el.addEventListener("ended",()=>{
+   el.saved=0;el.plays++;
+   if(el.plays<2&&el.live&&!document.hidden&&!box.open){el.currentTime=0;el.play().catch(()=>{})}
+ });
+ return fig
 }
 film(movies[0],0);
 function gallery(ids,index){
@@ -77,18 +87,26 @@ function gallery(ids,index){
   btn.onclick=()=>{current=pictures.findIndex(p=>p[0]===id);render();box.showModal();check()};rail.append(btn)
  }
  main.append(row);
- const rec={rail,dir:index%2?-1:1,x:0,until:0};new ResizeObserver(()=>{if(rec.dir<0&&!rec.until&&!visible.has(rec))rail.scrollLeft=rec.x=rail.scrollWidth-rail.clientWidth}).observe(rail);
+ const rec={rail,dir:index%2?-1:1,x:0,until:0,passes:0};new ResizeObserver(()=>{if(rec.dir<0&&!rec.until&&!visible.has(rec))rail.scrollLeft=rec.x=rail.scrollWidth-rail.clientWidth}).observe(rail);
  if(rec.dir<0)rail.scrollLeft=rec.x=rail.scrollWidth-rail.clientWidth;
  const hold=()=>rec.until=performance.now()+2600;
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
  row.querySelectorAll('.move').forEach((btn,i)=>btn.onclick=()=>{hold();rec.dir=i?1:-1;rail.scrollBy({left:rec.dir*rail.clientWidth*.65,behavior:'smooth'})});rails.push(rec)
 }
-const groups=[5, 16, 19, 18, 13, 16, 15];
+const layout=[[2, 3, 2, 4], [2, 2, 2, 2, 2, 4, 3], [2, 2, 2, 2, 1, 4], [2, 2, 2, 2, 3, 4], [2, 2, 2, 2, 3, 4], [2, 2, 2, 2, 3, 4], [2, 2, 2, 2, 3, 4]];const groups=[11, 17, 13, 15, 15, 15, 15];
 let k=1;
 groups.forEach((size,i)=>{
- const part=document.createElement('section');part.className='reels';
+ const part=document.createElement('section');part.className="reels";
  for(let j=0;j<size;j++){part.append(film(movies[k],k));k++}
- if(part.lastChild.classList.contains("wide")&&part.children.length%2===1&&part.lastChild.previousSibling?.classList.contains("tall"))part.lastChild.className="solo";main.append(part);gallery(pictures.slice(Math.floor(i*pictures.length/groups.length),Math.floor((i+1)*pictures.length/groups.length)),i)
+ let pos=0;
+ for(const length of layout[i]){
+   const row=Array.from(part.children).slice(pos,pos+length);
+   const ratios=row.map(f=>{let [w,h]=f.firstChild.style.aspectRatio.split("/").map(Number);return w/h});
+   const total=ratios.reduce((a,b)=>a+b,0);
+   row.forEach((f,j)=>{const ratio=ratios[j],share=ratio/total;f.style.setProperty("--size","calc("+share*100+"% - "+(16*(length-1)*share+.15)+"px)");f.style.setProperty("--cap",ratio*80+"svh")});
+   pos+=length
+ }
+ main.append(part);gallery(pictures.slice(Math.floor(i*pictures.length/groups.length),Math.floor((i+1)*pictures.length/groups.length)),i)
 });
 function render(){const id=pictures[current][0];$('dialog img').src='p'+id+'.webp';$('dialog img').alt='Tác phẩm '+id;$('dialog span').textContent=(current+1)+' / '+pictures.length}
 function step(d){current=(current+d+pictures.length)%pictures.length;render()}
@@ -96,7 +114,7 @@ box.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>i===2?box.close(
 box.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
 box.onclose=()=>check();
 function setLabel(){motion.textContent=paused?'Chạy ảnh ▶':'Tạm dừng ảnh Ⅱ'}
-setLabel();motion.onclick=()=>{paused=!paused;setLabel()};
+setLabel();motion.onclick=()=>{paused=!paused;if(!paused)for(const r of rails)r.passes=0;setLabel()};
 let last=0;
 const visible=new Set();
 const observeRows=new IntersectionObserver(es=>es.forEach(e=>{const r=rails.find(x=>x.rail===e.target);if(e.isIntersecting)visible.add(r);else visible.delete(r)}));
@@ -104,26 +122,26 @@ rails.forEach(r=>observeRows.observe(r.rail));
 function tick(now){
  let dt=Math.min(70,now-last);last=now;
  if(!paused&&!box.open&&!document.hidden)for(const r of visible){
- const a=r.rail,max=a.scrollWidth-a.clientWidth;if(max<2)continue;
+ const a=r.rail,max=a.scrollWidth-a.clientWidth;if(max<2||r.passes>=2)continue;
  if(now<r.until||Math.abs(a.scrollLeft-r.x)>2){r.x=a.scrollLeft;continue}
- r.x+=r.dir*dt*.044;if(r.x<=0||r.x>=max){r.x=Math.min(max,Math.max(0,r.x));r.dir=r.x===0?1:-1}
+ r.x+=r.dir*dt*.044;if(r.x<=0||r.x>=max){r.x=Math.min(max,Math.max(0,r.x));r.dir=r.x===0?1:-1;r.passes++}
  a.scrollLeft=r.x
  }
  requestAnimationFrame(tick)
 }
 requestAnimationFrame(tick);
 const nearby=new Set();
-function attach(v){if(!v.hasAttribute('src')){v.preload='metadata';v.src=v.dataset.src}}
+function attach(v){if(!v.hasAttribute('src')){v.preload="metadata";v.src=v.dataset.src;if(v.saved>0&&v.plays<2)v.currentTime=v.saved}}
 function check(){
  if(document.fullscreenElement)return;
  for(const v of nearby){let rect=v.getBoundingClientRect(),ratio=(Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0))/Math.min(rect.height,innerHeight);
  let play=!document.hidden&&!box.open&&ratio>.44;
- if(play&&!v.live){attach(v);v.live=true;v.muted=true;v.play().catch(()=>{})}
- if(!play&&v.live){v.pause();v.live=false}
+ if(play&&!v.live&&v.plays<2){attach(v);v.live=true;v.muted=true;v.play().catch(()=>{})}
+ if(!play&&(v.live||!v.paused)){v.pause();v.live=false}
  }
 }
-const watcher=new IntersectionObserver(entries=>{for(const e of entries){const v=e.target;if(e.isIntersecting){nearby.add(v);attach(v)}else{nearby.delete(v);v.pause();v.live=false;if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}}}check()},{rootMargin:'450px 0px'});
-frames.forEach(v=>{watcher.observe(v);v.onvolumechange=()=>{if(!v.muted)for(const other of nearby)if(other!==v)other.muted=true}});
+const watcher=new IntersectionObserver(entries=>{for(const e of entries){const v=e.target;if(e.isIntersecting){nearby.add(v);attach(v)}else{nearby.delete(v);v.pause();v.live=false;if(v.hasAttribute('src')){if(v.currentTime>0&&!v.ended)v.saved=v.currentTime;v.removeAttribute('src');v.load()}}}check()},{rootMargin:'450px 0px'});
+frames.forEach(v=>{watcher.observe(v);v.onplay=()=>{v.live=true};v.onvolumechange=()=>{if(!v.muted)for(const other of nearby)if(other!==v)other.muted=true}});
 for(const ev of ['scroll','resize'])addEventListener(ev,check,{passive:true});
 document.addEventListener('visibilitychange',check);
 </script></html>
