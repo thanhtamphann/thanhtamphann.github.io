@@ -205,15 +205,10 @@ header h1 br{display:initial}
 .preview.playing img{opacity:0}
 .preview.playing:not(:hover):not(:focus-visible):after{opacity:0}
 @media(hover:none){.preview.playing:not(:hover):after{opacity:.65}}
-#cinema{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;margin:0;background:transparent}
-#cinema[open]{display:grid;place-items:center}
-#cinema::backdrop{background:rgba(12,9,18,.94)}
-#cinema video{width:min(94vw,calc((100dvh - 110px) * var(--ratio)));height:auto;aspect-ratio:var(--ratio);max-height:calc(100dvh - 110px);object-fit:contain;border-radius:9px;background:black}
-#cinema button{position:absolute;top:max(8px,env(safe-area-inset-top));right:14px;color:white;border:1px solid #ffffff80;background:#292631;border-radius:50%;padding:0;width:42px;height:42px;z-index:1;line-height:1}
-#cinema button:hover{background:#bd175d}
 html:has(dialog[open]){overflow:hidden}
 html:has(dialog[open]) .band span{animation-play-state:paused}
-@media(max-height:450px){#cinema video{width:min(calc(100vw - 115px),calc(96dvh * var(--ratio)));max-height:96dvh}}
+.quality{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:6px;background:#161225c9;color:white;font-size:11px;pointer-events:none}
+figure video{object-fit:contain}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
 <header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
@@ -269,10 +264,9 @@ html:has(dialog[open]) .band span{animation-play-state:paused}
 
 <footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Image viewer"><div class="line"><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button><button aria-label="Close">×</button></div><img alt=""></dialog>
-<dialog id="cinema" aria-label="Video player"><button aria-label="Close video" autofocus>&#215;</button></dialog>
 <script>
-const movies=[[51, 720, 720, 30], [19, 854, 480, 30], [76, 960, 540, 30], [33, 640, 640, 10], [58, 640, 640, 12], [85, 540, 540, 30], [94, 960, 540, 108], [61, 854, 480, 30], [99, 640, 640, 10], [57, 854, 480, 12], [5, 640, 640, 12], [101, 640, 640, 15], [105, 540, 960, 15], [106, 540, 960, 38], [109, 540, 960, 117], [110, 540, 960, 20], [111, 540, 960, 31], [112, 538, 960, 92], [113, 540, 960, 20], [107, 360, 640, 587], [108, 360, 640, 1449], [103, 854, 480, 15], [45, 854, 480, 12], [30, 854, 480, 15], [75, 960, 540, 12], [52, 854, 480, 30], [90, 854, 480, 12], [44, 854, 480, 12], [32, 960, 540, 10], [63, 540, 960, 15], [38, 540, 960, 45], [29, 540, 960, 41], [27, 540, 960, 45], [2, 540, 960, 10], [13, 540, 960, 8], [42, 540, 960, 20], [3, 960, 540, 15], [10, 960, 540, 12], [73, 960, 540, 30], [17, 960, 540, 30], [12, 854, 480, 20], [1, 960, 540, 15], [79, 960, 540, 30], [91, 854, 480, 15], [4, 540, 960, 30], [34, 540, 960, 32], [55, 496, 864, 8], [21, 540, 960, 45], [50, 854, 480, 15], [88, 854, 480, 12], [70, 854, 480, 15], [20, 854, 480, 12], [35, 960, 540, 30], [77, 854, 480, 15], [80, 854, 480, 12], [28, 640, 640, 15], [6, 640, 640, 12], [83, 540, 960, 15], [22, 540, 960, 30], [43, 540, 960, 45], [18, 540, 960, 10], [71, 854, 480, 30], [62, 960, 540, 12], [7, 960, 540, 30], [25, 854, 480, 12], [41, 640, 640, 15], [24, 640, 640, 12], [59, 720, 720, 18], [40, 540, 960, 37], [49, 540, 960, 39], [11, 540, 960, 30], [102, 854, 480, 30], [65, 960, 540, 60], [82, 960, 540, 19], [87, 854, 480, 12], [60, 720, 720, 15], [72, 640, 640, 30], [14, 540, 960, 30], [54, 496, 864, 7], [39, 540, 960, 45], [31, 960, 540, 60], [74, 864, 496, 12], [84, 960, 540, 43], [81, 854, 480, 8], [46, 854, 480, 30], [68, 640, 640, 10], [36, 496, 864, 15], [37, 540, 960, 45], [23, 540, 960, 45], [47, 480, 854, 20]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
-const $=s=>document.querySelector(s),cinema=$('#cinema'),box=$('dialog'),main=$('main'),motion=$('#motion');
+const movies=[[51, 720, 720, 30], [19, 854, 480, 30], [76, 1280, 720, 30], [33, 640, 640, 10], [58, 640, 640, 12], [85, 1280, 720, 30], [94, 1920, 1080, 108], [61, 854, 480, 30], [99, 640, 640, 10], [57, 854, 480, 12], [5, 640, 640, 12], [101, 640, 640, 15], [105, 720, 1280, 15], [106, 720, 1280, 38], [109, 1080, 1920, 117], [110, 1080, 1920, 20], [111, 1080, 1920, 31], [112, 1080, 1926, 92], [113, 720, 1280, 20], [107, 1080, 1920, 587], [108, 720, 1280, 1449], [103, 854, 480, 15], [45, 854, 480, 12], [30, 854, 480, 15], [75, 1920, 1080, 12], [52, 854, 480, 30], [90, 854, 480, 12], [44, 854, 480, 12], [32, 1280, 720, 10], [63, 720, 1280, 15], [38, 720, 1280, 45], [29, 720, 1280, 41], [27, 720, 1280, 45], [2, 720, 1280, 10], [13, 720, 1280, 8], [42, 720, 1280, 20], [3, 1920, 1080, 15], [10, 1920, 1080, 12], [73, 1920, 1080, 30], [17, 1280, 720, 30], [12, 854, 480, 20], [1, 1280, 720, 15], [79, 1920, 1080, 30], [91, 854, 480, 15], [4, 720, 1280, 30], [34, 720, 1280, 32], [55, 496, 864, 8], [21, 720, 1280, 45], [50, 854, 480, 15], [88, 854, 480, 12], [70, 854, 480, 15], [20, 854, 480, 12], [35, 1280, 720, 30], [77, 854, 480, 15], [80, 854, 480, 12], [28, 640, 640, 15], [6, 640, 640, 12], [83, 1080, 1920, 15], [22, 720, 1280, 30], [43, 720, 1280, 45], [18, 720, 1280, 10], [71, 854, 480, 30], [62, 1920, 1080, 12], [7, 1280, 720, 30], [25, 854, 480, 12], [41, 640, 640, 15], [24, 640, 640, 12], [59, 720, 720, 18], [40, 720, 1280, 37], [49, 720, 1280, 39], [11, 720, 1280, 30], [102, 854, 480, 30], [65, 1280, 720, 60], [82, 1280, 720, 19], [87, 854, 480, 12], [60, 720, 720, 15], [72, 640, 640, 30], [14, 720, 1280, 30], [54, 496, 864, 7], [39, 720, 1280, 45], [31, 1920, 1080, 60], [74, 864, 496, 12], [84, 1920, 1080, 43], [81, 854, 480, 8], [46, 854, 480, 30], [68, 640, 640, 10], [36, 496, 864, 15], [37, 720, 1280, 45], [23, 720, 1280, 45], [47, 480, 854, 20]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
+const $=s=>document.querySelector(s),box=$('dialog'),main=$('main'),motion=$('#motion');
 $('.band').innerHTML=('<span>'+['Art Direction','Social Media','AI Visuals','Video Ads','Creative Marketing'].map(x=>x+'<b>✳</b>').join('')+'</span>').repeat(4);
 let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rails=[],frames=[],locked=false;
 function film([id,w,h,d],i){
@@ -282,14 +276,14 @@ function film([id,w,h,d],i){
  const btn=document.createElement('button'),img=new Image();
  btn.className='preview';btn.setAttribute('aria-label','Play video '+(i+1));
  img.alt='';img.width=w;img.height=h;img.decoding='async';
- img.loading=i?'lazy':'eager';img.fetchPriority=i?'low':'high';img.src='cover'+id+'.webp';
+ img.loading=i?'lazy':'eager';img.fetchPriority=i?'low':'high';img.src='hq'+i+'.webp';
  btn.append(img);fig.append(btn);
  if(i){
   const duration=document.createElement('span');duration.className='length';
   duration.textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0');btn.append(duration)
  }
  const item={fig,btn,id,i,aspect:w/h,rank:frames.length,ratio:0,saved:0,done:false};
- btn.onclick=()=>openVideo(item);btn.setAttribute("aria-haspopup","dialog");frames.push(item);
+ btn.onclick=()=>playInline(item);frames.push(item);
  return fig
 }
 film(movies[0],0);
@@ -358,12 +352,12 @@ const observeRows=new IntersectionObserver(es=>es.forEach(e=>{const r=rails.find
 rails.forEach(r=>observeRows.observe(r.rail));
 let raf=0;
 function wake(){
- if(!raf&&!paused&&!box.open&&!cinema.open&&!document.hidden&&Array.from(visible).some(r=>r.passes<2))raf=requestAnimationFrame(tick)
+ if(!raf&&!paused&&!box.open&&!document.hidden&&Array.from(visible).some(r=>r.passes<2))raf=requestAnimationFrame(tick)
 }
 function tick(now){
  raf=0;
  let dt=Math.min(70,now-last);last=now;
- if(!paused&&!box.open&&!cinema.open&&!document.hidden)for(const r of visible){
+ if(!paused&&!box.open&&!document.hidden)for(const r of visible){
  const a=r.rail,max=r.max;if(max<2||r.passes>=2)continue;
  if(now<r.until||Math.abs(a.scrollLeft-r.x)>2){r.x=a.scrollLeft;continue}
  r.x+=r.dir*dt*.044;if(r.x<=0||r.x>=max){r.x=Math.min(max,Math.max(0,r.x));r.dir=r.x===0?1:-1;r.passes++}
@@ -458,32 +452,21 @@ function stop(){
  if(!active)return;
  const {item,v}=active;active=null;
  item.saved=v.ended?0:v.currentTime||item.saved;
- v.pause();v.releaseStream?.();v.removeAttribute('src');v.load();v.remove();
- item.btn.classList.remove('playing');
+ v.onerror=null;v.pause();v.releaseStream?.();v.removeAttribute('src');v.load();v.remove();
+ item.btn.classList.remove('playing');item.btn.style.visibility='';item.fig.querySelector('.quality')?.remove();
 }
-function openVideo(item){
+const originalBase="https://github.com/thanhtamphann/thanhtamphann.github.io/releases/download/portfolio-media/";
+function playInline(item){
  clearTimeout(timer);
- cinema.style.setProperty('--ratio',item.aspect);
- cinema.showModal();
- if(active?.item===item){
-   const v=active.v;
-   active.manual=true;
-   item.btn.classList.remove('playing');
-   cinema.append(v);
-   v.controls=true;v.muted=false;v.live=true;
-   if(v.readyState&&v.currentTime>0)v.currentTime=0;
-   v.play().catch(()=>{});
- }else{
-   item.saved=0;
-   start(item,true)
- }
+ if(active?.item!==item){item.saved=0;start(item,true);return}
+ const v=active.v;
+ active.manual=true;item.done=false;
+ item.btn.style.visibility="hidden";
+ v.controls=true;v.tabIndex=0;v.muted=false;v.live=true;
+ v.focus({preventScroll:true});
+ if(v.readyState&&v.currentTime>0)v.currentTime=0;
+ v.play().catch(()=>{})
 }
-cinema.querySelector('button').onclick=()=>cinema.close();
-cinema.onclick=e=>{if(e.target===cinema)cinema.close()};
-cinema.onclose=()=>{
- if(active?.manual){active.item.done=true;stop()}
- check()
-};
 function start(item,manual=false){
  if(active?.item===item)return;
  stop();
@@ -492,18 +475,29 @@ function start(item,manual=false){
  v.dataset.src='v'+item.id+'.mp4';v.saved=item.saved;v.plays=0;v.live=true;
  v.playsInline=true;v.controls=manual;v.defaultMuted=v.muted=!manual;
  v.poster=item.btn.firstChild.src;v.setAttribute('aria-label','Video '+(item.i+1));
- if(manual)cinema.append(v);else{item.fig.append(v);item.btn.classList.add('playing');v.tabIndex=-1}
+ item.fig.append(v);
+ if(manual){item.btn.style.visibility="hidden";v.focus({preventScroll:true})}
+ else{item.btn.classList.add('playing');v.tabIndex=-1}
  v.onended=()=>{if(active?.v===v){item.done=true;check()}};
  v.onplay=()=>{if(active?.v===v){item.done=false;v.live=true}};
  v.onpause=()=>{if(active?.v===v&&!v.ended&&document.visibilityState==='visible'&&!box.open)v.live=false};
- const info=tracks[v.dataset.src];
- if(info)streamFilm(v,info);
- else{v.src=v.dataset.src;if(v.saved)v.currentTime=v.saved}
- 
+ function fallback(){
+   if(active?.v!==v)return;
+   v.onerror=null;
+   v.saved=v.currentTime||v.saved;
+   const tag=document.createElement("span");tag.className="quality";tag.textContent="Preview";item.fig.append(tag);
+   const info=tracks[v.dataset.src];
+   if(info)streamFilm(v,info);
+   else{v.src=v.dataset.src;if(v.saved)v.currentTime=v.saved}
+   if(!document.hidden&&!box.open)v.play().catch(()=>{})
+ }
+ v.onerror=fallback;
+ v.src=originalBase+'film-'+String(item.i).padStart(2,'0')+'.mp4';
+ if(v.saved)v.currentTime=v.saved;
  v.play().catch(()=>{});
 }
 function choose(){
- if(cinema.open||document.hidden||box.open||document.fullscreenElement||document.pictureInPictureElement)return;
+ if(document.hidden||box.open||document.fullscreenElement||document.pictureInPictureElement)return;
  let best=null;
  for(const item of onscreen){
    if(item.ratio<.45||item.done)continue;
@@ -511,7 +505,7 @@ function choose(){
  }
  if(active){
    const {item,v,manual}=active;
-   if(item.ratio>.18&&(manual||!v.muted||!v.live)&&!item.done)return;
+   if(item.ratio>.15&&(manual||!v.muted||!v.live))return;
    if(item.ratio>.32&&!item.done&&(!best||best.ratio<item.ratio+.32))return;
    if(!best&&item.ratio>.15)return;
    stop()
@@ -525,8 +519,8 @@ function check(){
    if(active&&!active.v.paused){active.resume=true;active.v.pause()}
    return
  }
- if(active?.resume){active.resume=false;if(cinema.open||active.item.ratio>.18)active.v.play().catch(()=>{})}
- if(cinema.open)return;
+ if(active?.resume){active.resume=false;if(active.item.ratio>.18)active.v.play().catch(()=>{})}
+
  if(active?.item.ratio===0)stop();
  timer=setTimeout(choose,active?130:95)
 }
