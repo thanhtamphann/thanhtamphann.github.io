@@ -44,9 +44,14 @@ nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;
 @media(max-width:365px){nav a:last-child{display:none}}
 header figure{padding:0!important;border:0;border-radius:17px;box-shadow:5px 6px 0 #ff96ca;overflow:hidden}
 video{display:block;max-height:none;background:transparent;height:auto;object-fit:contain}
-.reels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
-.reels figure{flex:none;max-width:100%;width:min(var(--size),var(--cap));margin:0!important}
-@media(max-width:760px){.reels{gap:12px}.reels figure{width:min(100%,var(--cap))!important}}
+.reels{display:flex;flex-direction:column;align-items:center;gap:26px}
+.filmrow{display:flex;align-items:center;justify-content:center;gap:18px;width:min(100%,var(--row-limit))}
+.filmrow figure{flex:var(--weight) 1 0;min-width:0;margin:0}
+@media(max-width:760px){
+ .reels,.filmrow{gap:18px}
+ .filmrow{flex-direction:column;width:100%}
+ .filmrow figure{flex:none;width:min(100%,var(--cap))}
+}
 #new-videos{scroll-margin-top:24px}#lead{width:min(100%,520px,70svh);justify-self:center;aspect-ratio:1}
 @media(max-width:760px){#lead{width:min(95%,480px)}}
 </style>
@@ -96,18 +101,21 @@ function gallery(ids,index){
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
  row.querySelectorAll('.move').forEach((btn,i)=>btn.onclick=()=>{hold();rec.dir=i?1:-1;rail.scrollBy({left:rec.dir*rail.clientWidth*.65,behavior:'smooth'})});rails.push(rec)
 }
-const layout=[[2, 3, 2, 4, 3, 3, 3], [2, 2, 2, 2, 3], [4, 2, 2, 2, 2], [4, 2, 2, 2, 1], [3, 4, 2, 3], [4, 2, 2, 3], [3, 2, 2, 5]];const groups=[20, 11, 12, 11, 12, 11, 12];
+const layout=[[2, 3, 2, 2, 2, 3, 3, 3], [2, 2, 2, 2, 3], [2, 2, 2, 2, 2, 2], [3, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 3], [2, 2, 2, 2, 2, 2]];const groups=[20, 11, 12, 11, 12, 11, 12];
 let k=1;
 groups.forEach((size,i)=>{
  const part=document.createElement('section');part.className="reels";
- for(let j=0;j<size;j++){part.append(film(movies[k],k));k++}
- let pos=0;
  for(const length of layout[i]){
-   const row=Array.from(part.children).slice(pos,pos+length);
-   const ratios=row.map(f=>{let [w,h]=f.firstChild.style.aspectRatio.split("/").map(Number);return w/h});
-   const total=ratios.reduce((a,b)=>a+b,0);
-   row.forEach((f,j)=>{const ratio=ratios[j],share=ratio/total;f.style.setProperty("--size","calc("+share*100+"% - "+(16*(length-1)*share+.15)+"px)");f.style.setProperty("--cap",ratio*80+"svh")});
-   pos+=length
+   const row=document.createElement('div');row.className='filmrow';
+   let total=0;
+   for(let j=0;j<length;j++){
+     const item=movies[k],ratio=item[1]/item[2],fig=film(item,k++);
+     fig.style.setProperty('--weight',ratio);
+     fig.style.setProperty('--cap',ratio*80+'svh');
+     row.append(fig);total+=ratio;
+   }
+   row.style.setProperty('--row-limit','calc('+total*80+'svh + '+18*(length-1)+'px)');
+   part.append(row)
  }
  main.append(part);gallery(pictures.slice(Math.floor(i*pictures.length/groups.length),Math.floor((i+1)*pictures.length/groups.length)),i)
 });
