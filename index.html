@@ -41,7 +41,7 @@ nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;
 .reels{gap:18px 10px}.wide{grid-column:span 6}.tall{grid-column:span 3}.tall:last-child:nth-child(odd){grid-column:span 6;width:min(72vw,370px);justify-self:center}video{border-radius:12px}aside{display:block}aside p{margin-top:22px;font-size:16px}.line{padding:25px 0 18px}.gallery{margin:26px auto}.move{width:32px;height:32px;top:43%;font-size:18px}.rail{gap:9px}}
 @media(max-width:450px){.tall{grid-column:span 6;width:min(82vw,355px);justify-self:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band span{animation:none}}
-@media(max-width:365px){nav a:last-child{display:none}}
+
 header figure{padding:0!important;border:0;border-radius:17px;box-shadow:5px 6px 0 #ff96ca;overflow:hidden}
 video{display:block;max-height:none;background:transparent;height:auto;object-fit:contain}
 .reels{display:flex;flex-direction:column;align-items:center;gap:26px}
@@ -73,16 +73,34 @@ header p{margin-bottom:15px}
 @media(max-width:900px){#contact{font-size:14px}#contact a{grid-template-columns:70px 1fr auto}}
 @media(max-width:760px){header{padding:24px 0 32px}#contact{max-width:none}#contact a{min-height:44px}}
 @media(max-width:400px){#contact{font-size:13px}#contact a{grid-template-columns:64px 1fr auto;gap:4px}#contact b{font-size:13px}}
-#about{max-width:52ch;margin:0 0 22px;scroll-margin-top:24px;font:15px/1.5 Arial,sans-serif}
-#about h2{font:700 24px/1.2 Arial,sans-serif;letter-spacing:-.04em;margin-bottom:12px}
-#about p{max-width:none;margin:0 0 10px;font:inherit}
-#about strong{color:var(--blue)}
-@media(max-width:760px){#about{max-width:none}}
+nav a{white-space:nowrap}
+#contact,#intro,#about{scroll-margin-top:16px}
+header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none;font-weight:bold;line-height:1.2;margin:0 0 24px}
+.hook em{font-family:Georgia,serif;color:#b51963}
+#about{border-top:1.5px solid;padding:34px 0 42px;display:grid;grid-template-columns:26% 1fr;gap:24px}
+#about h2{font-size:clamp(40px,4.5vw,66px);line-height:1}
+#about h3{font-size:21px;letter-spacing:-.045em;margin:0 0 12px;color:var(--blue)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.skills div{border-left:3px solid var(--pink);padding-left:14px}
+.skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
+.skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.tool{font-size:14px;font-weight:700;letter-spacing:-.03em;padding:12px 0;display:grid;justify-items:center;gap:8px;border:1px solid #e2c5d4;border-radius:16px;background:white}
+.tool i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;font:bold 20px Arial}
+.tool img{width:34px;height:34px;object-fit:contain}
+.tool img:not([hidden])+i{display:none}
+@media(max-width:950px){#about{grid-template-columns:1fr}}
+@media(max-width:700px){
+nav{justify-content:space-between;gap:0;font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
+nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
+.skills{grid-template-columns:1fr;gap:18px}.skills li{display:inline}.skills li+li:before{content:" / ";color:#b51963}
+.tools{grid-template-columns:repeat(3,1fr)}footer{flex-wrap:wrap;font-size:12px}
+}
 </style>
-<nav id="top"><a href="#top">TTP✳</a><a href="#work">Work</a><a href="#photos">Images</a><a href="#about">About</a><a class="pill" href="https://github.com/thanhtamphann">GitHub ↗</a></nav>
-<header><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
+<nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
+<header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
 <h1>Thanh <br><span>Tam<svg viewBox="0 0 260 24"><path d="M5 18 Q120 -4 253 12 Q175 11 77 21" fill="none" stroke="#ff539f" stroke-width="6" stroke-linecap="round"/></svg></span> Phan</h1>
-<p>I tell brand stories through posters, video ads and AI-assisted short films.</p>
+<p class="hook">I turn <em>&ldquo;what if?&rdquo;</em> into <em>&ldquo;hit play.&rdquo;</em></p>
 <address id="contact" aria-label="Contact Thanh Tam Phan">
 <a href="mailto:thanhtamphannforwork@gmail.com"><b>Email</b><span>thanhtamphannforwork@gmail.com</span></a>
 <div class="quick">
@@ -91,18 +109,29 @@ header p{margin-bottom:15px}
 <a href="https://t.me/thanhtamphann" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg aria-hidden="true" width="25" viewBox="0 0 24 24"><path fill="white" d="M2 10.8 21 3q1.4-.5 1 1.4l-3 15q-.3 1.5-2 .5l-7-5q-.9-.7.2-1.7L18 6.7q.5-.6-.4-.2L7.5 13q-.8.5-2 .1L2 12q-1.5-.5 0-1.2"/></svg></a>
 </div>
 </address>
-<div id="about">
-<h2>What I do</h2>
-<p><strong>AI filmmaking.</strong> I build AI workflows from script to final cut. I write scripts, create AI storyboards and generate video clips with Seedance, Kling or Veo 3. I then edit the footage and handle post-production.</p>
-<p><strong>Graphic design.</strong> I use ChatGPT and Claude to explore visual ideas and create AI images, posters and banners.</p>
-<p><strong>Social media.</strong> I manage Facebook, Instagram and X accounts and edit videos for each platform.</p>
+</div><figure id="lead"></figure></header>
+<section id="about">
+<h2>About Me<span style="color:#e7378b">.</span></h2>
+<div><h3>What I do</h3>
+<div class="skills">
+<div><b>AI Filmmaking</b><ul><li>Workflow Design</li><li>Scriptwriting &amp; Storyboards</li><li>AI Video Generation</li><li>Editing &amp; Post-production</li></ul></div>
+<div><b>Graphic Design</b><ul><li>AI Image Generation</li><li>Posters &amp; Banners</li><li>Social Graphics</li></ul></div>
+<div><b>Social Media</b><ul><li>Channel Management</li><li>Facebook, Instagram &amp; X</li><li>Short-form Video Editing</li></ul></div>
 </div>
-<a href="#work" class="pill">View work　↓</a></div><figure id="lead"></figure></header>
+<h3>My tools</h3>
+<div class="tools"><div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bytedance-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#147cc4">S</i>Seedance</div>
+<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kling-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#121212">K</i>Kling</div>
+<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/google-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#3157d9">V3</i>Veo 3</div>
+<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" onerror="this.hidden=true"><i aria-hidden="true" style="background:#242024">H</i>Higgsfield</div>
+<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#128a70">G</i>ChatGPT</div>
+<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
+</div></div>
+</section>
 <div class="band" aria-hidden="true"></div>
 <section class="line" id="work"><h2>Selected Work</h2><button class="pill" id="motion">Pause images Ⅱ</button></section>
 <main></main>
-<div class="end"><aside><h2>Hi, I’m<br>Thanh Tam!</h2><p>I work in marketing and creative communications. My favorite stories start with something familiar in an unexpected setting. A slice of bread becomes an island. A paper plane takes you from a tiny village to a bustling city.</p></aside></div>
-<footer><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
+
+<footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Image viewer"><div class="line"><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button><button aria-label="Close">×</button></div><img alt=""></dialog>
 <script>
 const movies=[[51, 720, 720, 30], [19, 854, 480, 30], [76, 960, 540, 30], [33, 640, 640, 10], [58, 640, 640, 12], [85, 540, 540, 30], [94, 960, 540, 108], [61, 854, 480, 30], [99, 640, 640, 10], [57, 854, 480, 12], [5, 640, 640, 12], [101, 640, 640, 15], [105, 540, 960, 15], [106, 540, 960, 38], [109, 540, 960, 117], [110, 540, 960, 20], [111, 540, 960, 31], [112, 538, 960, 92], [113, 540, 960, 20], [107, 360, 640, 587], [108, 360, 640, 1449], [103, 854, 480, 15], [45, 854, 480, 12], [30, 854, 480, 15], [75, 960, 540, 12], [52, 854, 480, 30], [90, 854, 480, 12], [44, 854, 480, 12], [32, 960, 540, 10], [63, 540, 960, 15], [38, 540, 960, 45], [29, 540, 960, 41], [27, 540, 960, 45], [2, 540, 960, 10], [13, 540, 960, 8], [42, 540, 960, 20], [3, 960, 540, 15], [10, 960, 540, 12], [73, 960, 540, 30], [17, 960, 540, 30], [12, 854, 480, 20], [1, 960, 540, 15], [79, 960, 540, 30], [91, 854, 480, 15], [4, 540, 960, 30], [34, 540, 960, 32], [55, 496, 864, 8], [21, 540, 960, 45], [50, 854, 480, 15], [88, 854, 480, 12], [70, 854, 480, 15], [20, 854, 480, 12], [35, 960, 540, 30], [77, 854, 480, 15], [80, 854, 480, 12], [28, 640, 640, 15], [6, 640, 640, 12], [83, 540, 960, 15], [22, 540, 960, 30], [43, 540, 960, 45], [18, 540, 960, 10], [71, 854, 480, 30], [62, 960, 540, 12], [7, 960, 540, 30], [25, 854, 480, 12], [41, 640, 640, 15], [24, 640, 640, 12], [59, 720, 720, 18], [40, 540, 960, 37], [49, 540, 960, 39], [11, 540, 960, 30], [102, 854, 480, 30], [65, 960, 540, 60], [82, 960, 540, 19], [87, 854, 480, 12], [60, 720, 720, 15], [72, 640, 640, 30], [14, 540, 960, 30], [54, 496, 864, 7], [39, 540, 960, 45], [31, 960, 540, 60], [74, 864, 496, 12], [84, 960, 540, 43], [81, 854, 480, 8], [46, 854, 480, 30], [68, 640, 640, 10], [36, 496, 864, 15], [37, 540, 960, 45], [23, 540, 960, 45], [47, 480, 854, 20]],pictures=[[2, 1254, 1254], [14, 1024, 1280], [48, 1056, 1280], [4, 853, 1280], [3, 1254, 1254], [20, 1056, 1280], [44, 1024, 1280], [46, 1024, 1280], [37, 1280, 1170], [5, 1280, 720], [15, 1056, 1280], [28, 1254, 1254], [27, 1024, 1280], [6, 720, 1280], [39, 1254, 1254], [18, 1056, 1280], [40, 960, 1280], [33, 1254, 1254], [35, 720, 1280], [1, 1254, 1254], [9, 1024, 1280], [10, 1254, 1254], [23, 1254, 1254], [54, 1024, 1280], [38, 1024, 1280], [25, 853, 1280], [53, 1254, 1254], [26, 1280, 1170], [7, 1254, 1254], [49, 1254, 1254], [45, 1280, 853], [24, 1254, 1254], [42, 1280, 427], [36, 1280, 720], [11, 1280, 853], [52, 853, 1280], [47, 1024, 1280], [34, 720, 1280], [21, 960, 1280], [56, 1280, 720], [55, 1254, 1254], [51, 1254, 1254], [17, 1024, 1280], [30, 1024, 1280], [19, 1280, 1280], [31, 960, 1280], [57, 960, 1280], [50, 1254, 1254], [41, 960, 1280], [32, 1024, 1280], [13, 1280, 720], [16, 1024, 1280], [22, 1024, 1280], [29, 1254, 1254], [43, 853, 1280], [8, 1280, 720], [12, 719, 1280]];
