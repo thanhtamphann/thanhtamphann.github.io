@@ -13,7 +13,7 @@ nav a:hover,footer a:hover{text-decoration:underline}
 .pill:hover{background:#e2ff4d}
 header{display:grid;grid-template-columns:40% 58%;justify-content:space-between;align-items:center;padding:50px 0 62px}
 small,figcaption{font: bold 12px monospace;letter-spacing:1.2px;text-transform:uppercase}
-h1{color:var(--blue);font-size:min(8.3vw,118px);margin:21px 0 28px;line-height:.86;letter-spacing:-.09em}
+h1{white-space:nowrap;color:var(--blue);font-size:min(8.3vw,118px);margin:21px 0 28px;line-height:.86;letter-spacing:-.09em}
 h1 span{position:relative}h1 svg{position:absolute;width:105%;left:0;bottom:-5%}
 p{line-height:1.55;max-width:380px;margin:0 0 26px}
 figure{margin:0;min-width:0;position:relative}
@@ -37,7 +37,7 @@ aside{padding:60px 0;display:flex;align-items:center;justify-content:space-aroun
 .end{background:#ffa6d3;margin-top:56px}footer{border:0;justify-content:space-between}
 dialog{background:transparent;border:0;padding:0;width:min(95vw,1180px);color:white}dialog::backdrop{background:#120b16ed}dialog img{width:100%;max-height:78vh;object-fit:contain}dialog .line{padding:10px}dialog button{font-size:26px;padding:6px 15px}
 @media(max-width:760px){
-nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;padding:27px 0 36px}h1{font-size:15vw;margin:12px 0 20px}h1 br{display:none}header figure{margin:26px auto 0;width:97%;padding:6px;border-radius:18px}header p{font-size:15px;margin-bottom:12px}header a.pill{display:none}small,figcaption{font-size:10px}header figcaption{padding:10px 6px 4px}
+nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;padding:27px 0 36px}h1{white-space:normal;font-size:15vw;margin:12px 0 20px}h1 br{display:none}header figure{margin:26px auto 0;width:97%;padding:6px;border-radius:18px}header p{font-size:15px;margin-bottom:12px}header a.pill{display:none}small,figcaption{font-size:10px}header figcaption{padding:10px 6px 4px}
 .reels{gap:18px 10px}.wide{grid-column:span 6}.tall{grid-column:span 3}.tall:last-child:nth-child(odd){grid-column:span 6;width:min(72vw,370px);justify-self:center}video{border-radius:12px}aside{display:block}aside p{margin-top:22px;font-size:16px}.line{padding:25px 0 18px}.gallery{margin:26px auto}.move{width:32px;height:32px;top:43%;font-size:18px}.rail{gap:9px}}
 @media(max-width:450px){.tall{grid-column:span 6;width:min(82vw,355px);justify-self:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band span{animation:none}}
@@ -63,7 +63,7 @@ function film([id,w,h,d],i){
  const el=document.createElement('video');
  el.dataset.src='v'+id+'.mp4';el.muted=true;el.defaultMuted=true;el.loop=true;el.playsInline=true;el.controls=true;el.preload='none';el.style.aspectRatio=w+'/'+h;
  const num=String(i+1).padStart(2,'0');el.setAttribute('aria-label','Video '+num);
- const fig=i?document.createElement('figure'):$('#lead');fig.className=w/h>=1?'wide':'tall';
+ const fig=i?document.createElement('figure'):$('#lead');if(i)fig.className=w/h>=1?'wide':'tall';
  fig.append(el);const label=document.createElement('figcaption');
  label.innerHTML=i?'N° '+num+'　/　'+d+' s':'<span>01 / Sau ống kính</span><span>▶ '+d+' s</span>';fig.append(label);frames.push(el);return fig
 }
@@ -73,11 +73,11 @@ function gallery(ids,index){
  row.innerHTML='<div class="rail"></div><button class="move left" aria-label="Cuộn trái">←</button><button class="move right" aria-label="Cuộn phải">→</button>';
  const rail=row.firstChild;
  for(const [id,w,h] of ids){
-  const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" width="'+w+'" height="'+h+'" style="aspect-ratio:'+w+'/'+h+'" src="p'+id+'.webp" alt="Tác phẩm '+id+'">';
+  const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" width="'+w+'" height="'+h+'" style="width:calc(clamp(200px,24vw,340px) * '+(w/h)+');aspect-ratio:'+w+'/'+h+'" src="p'+id+'.webp" alt="Tác phẩm '+id+'">';
   btn.onclick=()=>{current=pictures.findIndex(p=>p[0]===id);render();box.showModal();check()};rail.append(btn)
  }
  main.append(row);
- const rec={rail,dir:index%2?-1:1,x:0,until:0};
+ const rec={rail,dir:index%2?-1:1,x:0,until:0};new ResizeObserver(()=>{if(rec.dir<0&&!rec.until&&!visible.has(rec))rail.scrollLeft=rec.x=rail.scrollWidth-rail.clientWidth}).observe(rail);
  if(rec.dir<0)rail.scrollLeft=rec.x=rail.scrollWidth-rail.clientWidth;
  const hold=()=>rec.until=performance.now()+2600;
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
