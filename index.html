@@ -80,11 +80,11 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 #about{border-top:1.5px solid;padding:34px 0 42px;display:grid;grid-template-columns:26% minmax(0,1fr);gap:28px clamp(28px,3vw,48px)}
 #about h2{font-size:clamp(40px,3.75vw,55px);line-height:1.05;letter-spacing:-.06em}
 #about h3{font-size:21px;letter-spacing:-.045em;margin:0 0 12px;color:var(--blue)}
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:0}
 .skills div{border-left:3px solid var(--pink);padding-left:14px}
 .skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
-.tools{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.tools{display:grid;grid-template-columns:repeat(9,1fr);gap:9px}
 .tool{font-size:14px;font-weight:700;letter-spacing:-.03em;padding:12px 0;display:grid;justify-items:center;gap:8px;border:1px solid #e2c5d4;border-radius:16px;background:white}
 .tool i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;font:bold 20px Arial}
 .tool img{width:34px;height:34px;object-fit:contain}
@@ -110,14 +110,14 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .pipeline .publish{background:var(--blue);color:white;border-color:var(--blue)}
 .platforms{display:flex;gap:5px;align-items:center;height:32px}
 .platforms svg{width:30px;height:30px;padding:4px;background:white;border-radius:50%}
-@media(max-width:980px){.tools{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:480px){.tool{font-size:12px}.tools{gap:5px}}
+@media(max-width:900px){.tools{grid-template-columns:repeat(3,1fr)}.tool{display:flex;justify-content:center;align-items:center}}
+@media(max-width:510px){.tool{display:grid;font-size:13px}.tools{gap:5px}}
 @media(max-width:350px){.tools{grid-template-columns:repeat(3,1fr)}}
-.profile{display:flex;flex-direction:column;gap:25px}
+.profile{display:flex;flex-direction:column;gap:17px}
 .education{display:flex;flex-direction:column;flex:1}
 .education b{display:flex;align-items:center;gap:10px;border-left:3px solid var(--pink);padding:4px 0 4px 14px;font-size:18px;letter-spacing:-.035em}
-.education dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:auto 0 0;padding-top:22px}
-.education dl div{display:grid;place-content:center;text-align:center;gap:5px;min-height:84px;background:white;border:1px solid #e2c5d4;border-radius:16px}
+.education dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding-top:14px}
+.education dl div{display:grid;place-content:center;text-align:center;gap:5px;min-height:72px;background:white;border:1px solid #e2c5d4;border-radius:16px}
 .education dt{font:bold 13px/1.2 Arial,sans-serif;letter-spacing:.05em}
 .education dd{font:bold 25px/1.1 Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:0;color:var(--blue)}
 .education dd span{font-size:14px;letter-spacing:-.02em;color:#635262}
@@ -139,6 +139,59 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 figure video{position:absolute;inset:0;width:100%;height:100%;background:#17141d}
 .band span{animation-play-state:paused}
 .band.running span{animation-play-state:running}
+
+.toolbox{grid-column:1/-1}
+@media(min-width:1151px){.skills div{height:100%}.skills ul{line-height:1.85}.skills b{margin-bottom:9px}}
+#work{padding-bottom:18px}
+#work h2:after{content:".";color:#e7378b}
+#work .jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a,.backwork{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:32px;padding:8px 16px;border:1px solid #d7b7cc;background:white;font:bold 14px Arial}
+.jump a:hover,.jump a:focus-visible,.backwork:hover{background:var(--blue);color:white}
+.reels{--accent:#c61b6b;--tint:#ffdceb;--gap:16px;position:relative;width:min(90%,1500px);gap:var(--gap);padding:28px 0 18px;scroll-margin-top:4px}
+#films{--accent:#303be3;--tint:#e4e7ff}
+#ads{--accent:#953800;--tint:#ffe3b7}
+.reels:before,.reels:after{content:"";position:absolute;top:100px;bottom:18px;width:8px;background:repeating-linear-gradient(to bottom,var(--accent) 0 12px,transparent 12px 23px);opacity:.19;pointer-events:none}
+.reels:before{left:max(-2.7vw,-44px)}.reels:after{right:max(-2.7vw,-44px)}
+.chapter{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:5px}
+.chapter h3{margin:0;font-size:clamp(30px,3.1vw,52px);letter-spacing:-.065em;line-height:1.12}
+.chapter .mark{background:var(--tint);color:var(--accent);border-radius:50%;width:1.6em;height:1.6em;font-size:30px;display:grid;place-items:center;transform:rotate(-12deg)}
+.chapter .rule{height:1px;background:var(--accent);opacity:.32;flex:1}
+.chapter .count{color:var(--accent);font:bold 14px Arial}
+.filmrow{width:100%;gap:var(--gap);align-items:center}
+.filmrow .stack{display:flex;flex-direction:column;gap:var(--gap);min-width:0;flex:var(--weight) 1 0}
+.stack figure{flex:none;width:100%}
+.filmrow.feature>figure{flex-basis:calc(var(--weight)*var(--gap))}
+.reels .preview img{object-fit:contain}
+.reels .preview{box-shadow:0 3px 10px #2611290d}
+@media(min-width:761px){
+.reels .feature>figure .preview{box-shadow:4px 5px 0 var(--tint)}
+.reels .feature>figure .length{bottom:14px;right:14px}
+}
+.preview .length{position:absolute;bottom:10px;right:10px;padding:4px 8px;border-radius:7px;background:#151020bd;color:white;font:bold 12px/1.25 Arial;font-variant-numeric:tabular-nums}
+.reels .preview:after{width:42px;height:42px;background-size:23px;transition:transform .18s}
+.reels .preview:hover:after{transform:scale(1.1)}
+.reels .feature>figure .preview:after{width:58px;height:58px;background-size:32px}
+.reels .preview:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.reels .backwork{align-self:flex-end;font-size:13px;min-height:34px}
+#photos{scroll-margin-top:10px}
+#photos h2{font-size:clamp(34px,4vw,56px)}
+@media(max-width:1050px){.reels{--gap:12px}.chapter .mark{font-size:24px}.jump a{font-size:13px;padding:6px 12px}}
+@media(max-width:760px){
+ .reels{width:91%;--gap:14px;padding:18px 0}
+ .reels:before,.reels:after{display:none}
+ .filmrow .stack{display:contents}
+ .filmrow.feature>figure{flex-basis:auto}
+ .filmrow figure{width:min(100%,var(--cap))}
+ .chapter{gap:8px}.chapter h3{font-size:clamp(23px,5vw,32px)}
+ .chapter .count{font-size:12px}.chapter .mark{font-size:20px}
+ #work .jump{gap:6px}.jump a{font-size:12px;padding:7px 9px}
+ .reels .feature>figure .preview:after{width:44px;height:44px;background-size:24px}
+ .filmrow.portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portraits figure{width:100%}
+ .portraits figure:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,var(--cap));justify-self:center}
+ .portraits .preview:after{width:34px;height:34px}
+ .preview .length{font-size:11px;bottom:7px;right:7px}
+}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
 <header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
@@ -166,7 +219,7 @@ figure video{position:absolute;inset:0;width:100%;height:100%;background:#17141d
 <div><b>Social Media</b><ul><li>Channel Management</li><li>Facebook, Instagram &amp; X</li><li>Short-form Video Editing</li></ul></div>
 <div><b>Web Design &amp; Development</b><ul><li>UI/UX Design</li><li>Website Design &amp; Editing</li><li>Landing Pages</li><li>Vibe Coding</li></ul></div>
 </div>
-<h3>My tools</h3>
+</div><div class="toolbox"><h3>My tools</h3>
 <div class="tools"><div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bytedance-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#147cc4">S</i>Seedance</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kling-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#121212">K</i>Kling</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/google-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#3157d9">V3</i>Veo 3</div>
@@ -174,6 +227,8 @@ figure video{position:absolute;inset:0;width:100%;height:100%;background:#17141d
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#128a70">G</i>ChatGPT</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
 <div class="tool"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0065a9" d="M23 2L1 22v3l3 2L30 8V5Z"/><path fill="#007acc" d="M23 30L1 10V7l3-2 26 19v3Z"/><path fill="#149cea" d="M23 2l7 3v22l-7 3Z"/></svg>VS Code</div>
+<div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><defs><linearGradient id="canva" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00e5cf"/><stop offset=".48" stop-color="#0a9bea"/><stop offset="1" stop-color="#9024fa"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#canva)"/><path fill="white" d="M24 14c-3 2-3-1-2-3 1-4-2-4-5-1-5 5-8 17 0 17 4 0 7-5 8-5 2 0-2 7-9 7C2 29 10 6 22 6c5 0 5 5 2 8Z"/></svg>Canva</div>
+<div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><path fill="none" stroke="#101014" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M33 4 4 22v5h26v-5L4 9h26v5L4 27M4 9v5l29 18"/></svg>CapCut</div>
 </div></div>
 <div class="workflow">
 <div class="flowhead"><h3>What I do</h3><span>End-to-end workflow automation</span></div>
@@ -187,8 +242,8 @@ figure video{position:absolute;inset:0;width:100%;height:100%;background:#17141d
 </ol></div>
 </section>
 <div class="band" aria-hidden="true"></div>
-<section class="line" id="work"><h2>Selected Work</h2><button class="pill" id="motion">Pause images Ⅱ</button></section>
-<main></main>
+<section class="line" id="work"><h2>Selected Work</h2><div class="jump" aria-label="Browse work"><a href="#creative">Creative &amp; Funny</a><a href="#films">Films</a><a href="#ads">Product Ads</a><a href="#photos">Images</a></div></section>
+<main></main><section class="line" id="photos"><h2>Images</h2><button class="pill" id="motion">Pause images</button></section><div id="artwork"></div>
 
 <footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Image viewer"><div class="line"><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button><button aria-label="Close">×</button></div><img alt=""></dialog>
@@ -206,20 +261,24 @@ function film([id,w,h,d],i){
  img.alt='';img.width=w;img.height=h;img.decoding='async';
  img.loading=i?'lazy':'eager';img.fetchPriority=i?'low':'high';img.src='cover'+id+'.webp';
  btn.append(img);fig.append(btn);
- const item={fig,btn,id,i,ratio:0,saved:0,done:false};
+ if(i){
+  const duration=document.createElement('span');duration.className='length';
+  duration.textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0');btn.append(duration)
+ }
+ const item={fig,btn,id,i,rank:frames.length,ratio:0,saved:0,done:false};
  btn.onclick=()=>start(item,true);frames.push(item);
  return fig
 }
 film(movies[0],0);
 function gallery(ids,index){
- const row=document.createElement('div');row.className='gallery';if(index===0)row.id='photos';
+ const row=document.createElement('div');row.className='gallery';
  row.innerHTML='<div class="rail"></div><button class="move left" aria-label="Scroll left">←</button><button class="move right" aria-label="Scroll right">→</button>';
  const rail=row.firstChild;
  for(const [id,w,h] of ids){
   const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" decoding="async" width="'+w+'" height="'+h+'" style="width:calc(clamp(200px,24vw,340px) * '+(w/h)+');aspect-ratio:'+w+'/'+h+'" src="p'+id+'.webp" alt="Artwork '+id+'">';
   btn.onclick=()=>{current=pictures.findIndex(p=>p[0]===id);render();box.showModal();check()};rail.append(btn)
  }
- main.append(row);
+ $('#artwork').append(row);
  const rec={rail,dir:index%2?-1:1,x:0,until:0,passes:0,max:0};
  new ResizeObserver(()=>{rec.max=rail.scrollWidth-rail.clientWidth;
  if(rec.dir<0&&!rec.until&&!rec.initialized){rail.scrollLeft=rec.x=rec.max;rec.initialized=true}
@@ -228,24 +287,36 @@ function gallery(ids,index){
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
  row.querySelectorAll('.move').forEach((btn,i)=>btn.onclick=()=>{hold();rec.dir=i?1:-1;rail.scrollBy({left:rec.dir*rail.clientWidth*.65,behavior:'smooth'})});rails.push(rec)
 }
-const layout=[[2, 3, 2, 2, 2, 3, 3, 3], [2, 2, 2, 2, 3], [2, 2, 2, 2, 2, 2], [3, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 3], [2, 2, 2, 2, 2, 2]];const groups=[20, 11, 12, 11, 12, 11, 12];
-let k=1;
-groups.forEach((size,i)=>{
- const part=document.createElement('section');part.className="reels";
- for(const length of layout[i]){
-   const row=document.createElement('div');row.className='filmrow';
-   let total=0;
-   for(let j=0;j<length;j++){
-     const item=movies[k],ratio=item[1]/item[2],fig=film(item,k++);
-     fig.style.setProperty('--weight',ratio);
-     fig.style.setProperty('--cap',ratio*80+'svh');
-     row.append(fig);total+=ratio;
-   }
-   row.style.setProperty('--row-limit','calc('+total*80+'svh + '+18*(length-1)+'px)');
-   part.append(row)
+const collections=[[[22, [51, 28]], [10, 11, 3], [[26, 24], 9], [46, 78, 60, 33], [5, 25, 76], [4, 65, 75], [36, 23], [41, 40], [67, 66, 55]], [[37, [81, 74]], [19, 20, 14, 17], [39, 63], [12, 13, 18, 57], [[21, 7], 82], [86, 89, 29], [52, 2], [15, 16, 8]], [[1, [72, 49]], [34, 58, 69, 59], [27, 38], [47, 77, 44, 45], [[43, 53], 73], [31, 32, 35, 30], [56, 85, 64], [68, 70, 87, 88], [80, 48], [61, 71], [84, 6], [[42, 50], 54], [62, 83, 79]]];
+const labels=[['creative','Creative &amp; Funny','&#10035;'],['films','Films','&#9654;'],['ads','Product Ads','&#10022;']];
+function ratio(n){return movies[n][1]/movies[n][2]}
+function tile(n){
+ const fig=film(movies[n],n);
+ fig.style.setProperty('--weight',ratio(n));
+ fig.style.setProperty('--cap',ratio(n)*82+'svh');
+ return fig
+}
+collections.forEach((rows,i)=>{
+ const [id,title,mark]=labels[i];
+ const part=document.createElement('section');part.className='reels';part.id=id;
+ part.innerHTML='<div class="chapter"><span aria-hidden="true" class="mark">'+mark+'</span><h3>'+title+'</h3><span class="rule"></span><span class="count">'+rows.flat(2).length+' videos</span></div>';
+ for(const cells of rows){
+  const row=document.createElement('div');row.className='filmrow';
+  if(cells.every(n=>!Array.isArray(n)&&ratio(n)<.8))row.classList.add('portraits');
+  for(const cell of cells){
+   if(!Array.isArray(cell)){row.append(tile(cell));continue}
+   row.classList.add('feature');
+   const stack=document.createElement('div');stack.className='stack';
+   stack.style.setProperty('--weight',1/(1/ratio(cell[0])+1/ratio(cell[1])));
+   for(const n of cell)stack.append(tile(n));
+   row.append(stack)
+  }
+  part.append(row)
  }
- main.append(part);gallery(pictures.slice(Math.floor(i*pictures.length/groups.length),Math.floor((i+1)*pictures.length/groups.length)),i)
+ part.insertAdjacentHTML('beforeend','<a class="backwork" href="#work">Browse categories &#8593;</a>');
+ main.append(part)
 });
+for(let i=0;i<7;i++)gallery(pictures.slice(Math.floor(i*pictures.length/7),Math.floor((i+1)*pictures.length/7)),i);
 function render(){const id=pictures[current][0];$('dialog img').src='p'+id+'.webp';$('dialog img').alt='Artwork '+id;$('dialog span').textContent=(current+1)+' / '+pictures.length}
 function step(d){current=(current+d+pictures.length)%pictures.length;render()}
 box.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>i===2?box.close():step(i?1:-1));
@@ -385,7 +456,7 @@ function choose(){
  let best=null;
  for(const item of onscreen){
    if(item.ratio<.45||item.done)continue;
-   if(!best||item.ratio>best.ratio+.03||(Math.abs(item.ratio-best.ratio)<.03&&item.i<best.i))best=item
+   if(!best||item.ratio>best.ratio+.03||(Math.abs(item.ratio-best.ratio)<.03&&item.rank<best.rank))best=item
  }
  if(active){
    const {item,v,manual}=active;
