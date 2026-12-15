@@ -80,7 +80,7 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 #about{border-top:1.5px solid;padding:34px 0 42px;display:grid;grid-template-columns:26% 1fr;gap:24px}
 #about h2{font-size:clamp(40px,4.5vw,66px);line-height:1}
 #about h3{font-size:21px;letter-spacing:-.045em;margin:0 0 12px;color:var(--blue)}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
 .skills div{border-left:3px solid var(--pink);padding-left:14px}
 .skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
@@ -90,6 +90,7 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 .tool img{width:34px;height:34px;object-fit:contain}
 .tool img:not([hidden])+i{display:none}
 @media(max-width:950px){#about{grid-template-columns:1fr}}
+@media(max-width:1150px){.skills{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
 nav{justify-content:space-between;gap:0;font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
 nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
@@ -99,40 +100,18 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 #about .workflow{grid-column:1/-1;border-top:1px solid #e2c5d4;padding-top:24px;margin-top:6px}
 .flowhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 #about .flowhead h3{font-size:clamp(26px,3vw,38px);color:var(--ink);margin:0}
-.flowhead span,.finish{font:bold 14px Arial,sans-serif;padding:7px 13px;border-radius:30px;background:#ffdaed;color:#8c1149}
-.pipeline{display:grid;grid-template-columns:repeat(5,1fr);padding:0;margin:0;gap:30px;list-style:none}
-.pipeline li{position:relative;border:1px solid #e2c5d4;background:white;border-radius:17px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px;padding:18px;color:var(--blue)}
-.pipeline svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
-.pipeline small{font:bold 14px Arial;letter-spacing:.04em}
-.pipeline b{grid-column:1/-1;color:var(--ink);font-size:clamp(16px,1.45vw,21px);letter-spacing:-.04em}
-.pipeline li:not(:last-child):after{content:"\2192";position:absolute;left:100%;top:calc(50% - 14px);width:30px;text-align:center;font:bold 24px Arial}
-.pipeline li:last-child,.finish{background:var(--blue);color:white;border-color:var(--blue)}
-.pipeline li:last-child b{color:white}
-.finish{width:max-content;margin:10px 0 0 auto}
-@media(max-width:900px){
-.pipeline{grid-template-columns:1fr;gap:23px}
-.pipeline li{grid-template-columns:auto 1fr auto;padding:12px 16px;gap:12px}
-.pipeline li b{grid-column:2;grid-row:1}
-.pipeline li:not(:last-child):after{content:"\2193";left:16px;top:100%;font-size:20px}
-.flowhead{gap:8px}
-}
-.publish,.publish ul,.publish li,.publish h4{display:flex;align-items:center}
-.publish{margin-top:20px;gap:22px;background:white;border:1px solid #e2c5d4;border-radius:17px;padding:18px}
-.publish .finish,.publish h4,.publish ul{margin:0}
-.publish h4{gap:22px;font-size:18px;letter-spacing:-.04em}
-.publish h4:before{content:"\2192";font-size:24px;color:var(--blue)}
-.publish ul{gap:24px;margin-left:auto;list-style:none;padding:0}
-.publish li{gap:8px;font:bold 15px Arial}
-.publish svg{width:24px;height:24px}
-@media(max-width:980px){
-.tools{grid-template-columns:repeat(4,1fr)}
-.publish{flex-direction:column;gap:10px}
-.publish h4{flex-direction:column;gap:6px}
-.publish h4:before{content:"\2193";line-height:1}
-.publish ul{margin:6px 0 0;gap:18px}
-.publish li{flex-direction:column;font-size:13px}
-}
-@media(max-width:480px){.tool{font-size:12px}.tools{gap:5px}.publish ul{gap:12px}}
+.flowhead span{font:bold 14px Arial,sans-serif;padding:7px 13px;border-radius:30px;background:#ffdaed;color:#8c1149}
+.workflow{min-width:0}
+.pipeline{display:grid;grid-template-columns:repeat(6,minmax(128px,1fr));padding:0 0 10px;margin:0;gap:24px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#eb8cb8 transparent;scrollbar-width:thin}
+.pipeline>li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;background:white;border:1px solid #e2c5d4;border-radius:17px;padding:20px 7px 16px;text-align:center;scroll-snap-align:start}
+.pipeline>li>svg{width:32px;height:32px;fill:none;stroke:var(--blue);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.pipeline b{font-size:clamp(15px,1.3vw,19px);letter-spacing:-.035em;text-wrap:balance}
+.pipeline>li:not(:last-child):after{content:"\2192";color:var(--blue);position:absolute;left:100%;top:calc(50% - 13px);width:26px;font:bold 21px Arial}
+.pipeline .publish{background:var(--blue);color:white;border-color:var(--blue)}
+.platforms{display:flex;gap:5px;align-items:center;height:32px}
+.platforms svg{width:30px;height:30px;padding:4px;background:white;border-radius:50%}
+@media(max-width:980px){.tools{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){.tool{font-size:12px}.tools{gap:5px}}
 @media(max-width:350px){.tools{grid-template-columns:repeat(3,1fr)}}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
@@ -155,6 +134,7 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 <div><b>AI Filmmaking</b><ul><li>Workflow Automation</li><li>Character Design</li><li>Video Production</li></ul></div>
 <div><b>Graphic Design</b><ul><li>AI Image Generation</li><li>Posters &amp; Banners</li><li>Social Graphics</li></ul></div>
 <div><b>Social Media</b><ul><li>Channel Management</li><li>Facebook, Instagram &amp; X</li><li>Short-form Video Editing</li></ul></div>
+<div><b>Web Design &amp; Development</b><ul><li>UI/UX Design</li><li>Website Design &amp; Editing</li><li>Landing Pages</li><li>Vibe Coding</li></ul></div>
 </div>
 <h3>My tools</h3>
 <div class="tools"><div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/bytedance-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#147cc4">S</i>Seedance</div>
@@ -167,22 +147,14 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 </div></div>
 <div class="workflow">
 <div class="flowhead"><h3>What I do</h3><span>End-to-end workflow automation</span></div>
-<ol class="pipeline">
-<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4H5v16h14v-9 M9 8h3 M9 16l1-4 9-9 3 3-9 9z"/></svg><small>01</small><b>Scriptwriting</b></li>
-<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0 M20 3v4 M18 5h4"/></svg><small>02</small><b>Character Design</b></li>
-<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M12 4v16 M2 15l4-5 6 7 M12 17l5-6 5 5 M16 8h1"/></svg><small>03</small><b>Storyboarding</b></li>
-<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v14H3z M16 10l6-4v12l-6-4 M9.5 8v8 M6 12h7"/></svg><small>04</small><b>AI Video Rendering</b></li>
-<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 8h18 M3 16h18 M8 4v4 M16 4v4 M8 16v4 M16 16v4 M9 12l2 2 4-4"/></svg><small>05</small><b>Editing &amp; Post-production</b></li>
-</ol>
-<div class="publish">
-<div class="finish">Finished Film &#10003;</div>
-<h4>06 &nbsp; Auto-publish</h4>
-<ul>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866ff"/><path fill="white" d="M10 24V14H7v-4h3V8q0-6 7-5v3q-3-.4-3 2v2h3l-.6 4H14v10Z"/></svg>Facebook</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="4" width="24" height="16" rx="5" fill="#f03"/><path fill="white" d="M10 8l7 4-7 4Z"/></svg>YouTube</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path id="note" d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#21e4df" transform="translate(-.8 -.6)"/><use href="#note" x="1.6" y="1.2" style="filter:none" /><path d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#101018" style="filter:drop-shadow(.8px .6px #fe2c55)"/></svg>TikTok</li>
-</ul>
-</div></div>
+<ol class="pipeline" tabindex="0" aria-label="Film production and publishing workflow">
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4H5v16h14v-9 M9 8h3 M9 16l1-4 9-9 3 3-9 9z"/></svg><b>Scriptwriting</b></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0 M20 3v4 M18 5h4"/></svg><b>Character Design</b></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M12 4v16 M2 15l4-5 6 7 M12 17l5-6 5 5 M16 8h1"/></svg><b>Storyboarding</b></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v14H3z M16 10l6-4v12l-6-4 M9.5 8v8 M6 12h7"/></svg><b>AI Video Rendering</b></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 8h18 M3 16h18 M8 4v4 M16 4v4 M8 16v4 M16 16v4 M9 12l2 2 4-4"/></svg><b>Editing &amp; Post-production</b></li>
+<li class="publish"><span class="platforms"><svg role="img" aria-label="Facebook" viewBox="0 0 24 24" ><title>Facebook</title><circle cx="12" cy="12" r="12" fill="#0866ff"/><path fill="white" d="M10 24V14H7v-4h3V8q0-6 7-5v3q-3-.4-3 2v2h3l-.6 4H14v10Z"/></svg><svg role="img" aria-label="YouTube" viewBox="0 0 24 24" ><title>YouTube</title><rect y="4" width="24" height="16" rx="5" fill="#f03"/><path fill="white" d="M10 8l7 4-7 4Z"/></svg><svg role="img" aria-label="TikTok" viewBox="0 0 24 24" ><title>TikTok</title><path id="note" d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#21e4df" transform="translate(-.8 -.6)"/><use href="#note" x="1.6" y="1.2" style="filter:none" /><path d="M13 2h3.6q.6 4.2 5 5v3.5q-3-.3-5-1.9V16a6.6 6.6 0 1 1-7-6.6v3.7A3 3 0 1 0 13 16Z" fill="#101018" style="filter:drop-shadow(.8px .6px #fe2c55)"/></svg></span><b>Auto-publish</b></li>
+</ol></div>
 </section>
 <div class="band" aria-hidden="true"></div>
 <section class="line" id="work"><h2>Selected Work</h2><button class="pill" id="motion">Pause images Ⅱ</button></section>
