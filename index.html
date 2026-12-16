@@ -291,7 +291,7 @@ figure video{object-fit:contain}
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kling-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#121212">K</i>Kling</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/google-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#3157d9">V3</i>Veo 3</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" onerror="this.hidden=true"><i aria-hidden="true" style="background:#242024">H</i>Higgsfield</div>
-<div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#128a70">G</i>ChatGPT</div>
+<div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="-5.5 -5.5 35 35"><rect x="-5.5" y="-5.5" width="35" height="35" rx="10" fill="#10a37f"/><path fill="white" fill-rule="evenodd" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg>ChatGPT</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
 <div class="tool"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0065a9" d="M23 2L1 22v3l3 2L30 8V5Z"/><path fill="#007acc" d="M23 30L1 10V7l3-2 26 19v3Z"/><path fill="#149cea" d="M23 2l7 3v22l-7 3Z"/></svg>VS Code</div>
 <div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><defs><linearGradient id="canva" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00e5cf"/><stop offset=".48" stop-color="#0a9bea"/><stop offset="1" stop-color="#9024fa"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#canva)"/><path fill="white" d="M24 14c-3 2-3-1-2-3 1-4-2-4-5-1-5 5-8 17 0 17 4 0 7-5 8-5 2 0-2 7-9 7C2 29 10 6 22 6c5 0 5 5 2 8Z"/></svg>Canva</div>
@@ -365,7 +365,7 @@ function gallery(ids,index,part){
  for(const ev of ['touchstart','touchmove','pointerdown','wheel','focusin','keydown'])rail.addEventListener(ev,hold,{passive:true});
  row.querySelectorAll('.move').forEach((btn,i)=>btn.onclick=()=>{hold();rec.dir=i?1:-1;rail.scrollBy({left:rec.dir*rail.clientWidth*.65,behavior:'smooth'})});rails.push(rec)
 }
-const collections=[[[99, 101, 102], [93, 97, 100], [96, 95], [90, 92, 91], [98, 94], [34, 58], [47, 77, 44], [31, 32, 35], [68, 70, 87], [59, 80, 48], [61, 71], [84, 6], [[42, 50], 54], [45, 30, 88], [62, 83, 79]], [[1, 49], [27, 38], [[43, 53], 73], [56, 85, 64], [22, [51, 28]], [10, 11, 3], [[26, 24], 9], [46, 78, 60], [5, 25, 76], [4, 75], [36, 23], [41, 33, 40], [67, 66, 55]], [[37, [81, 74]], [19, 20, 14], [17, 39, 63], [12, 18], [[21, 7], 82], [86, 89, 29], [52, 57, 2], [15, 16, 8]]];
+const collections=[[[99, 101, 93], [97, 100, 96], [90, 92, 91], [95, 98, 94], [34, 58], [47, 77, 44], [31, 32, 35], [68, 70, 87], [59, 80, 48], [61, 71], [84, 6], [[42, 50], 54], [45, 30, 88], [62, 83, 79]], [[1, 49], [27, 38], [[43, 53], 73], [56, 85, 64], [22, [51, 28]], [10, 11, 3], [[26, 24], 9], [46, 78, 60], [5, 25, 76], [4, 75], [36, 23], [41, 33, 40], [67, 66, 55]], [[37, [81, 74]], [19, 20, 14], [17, 39, 63], [12, 13, 18], [[21, 7], 82], [86, 89, 29], [52, 57, 2], [15, 16, 8]]];
 const labels=[['ads','Product Ads','&#10022;'],['creative','Creative','&#10035;'],['films','Films','&#9654;']];
 function ratio(n){return movies[n][1]/movies[n][2]}
 function tile(n){
@@ -374,10 +374,10 @@ function tile(n){
  fig.style.setProperty('--cap',ratio(n)*82+'svh');
  return fig
 }
-const breaks=[[4,9,12],[4,9],[2,5]];
+const breaks=[[3,8,11],[4,9],[2,5]];
 let galleryIndex=0;
 const newPhotos=11;
-const featured=[65,13,69];
+const featured=[65,102,69];
 for(const n of featured)$('#work .highlights').append(tile(n));
 collections.forEach((rows,i)=>{
  const [id,title,mark]=labels[i];
@@ -516,7 +516,8 @@ function stop(){
  if(!active)return;
  const {item,v}=active;active=null;
  item.saved=v.ended?0:v.currentTime||item.saved;
- v.onerror=null;v.pause();v.releaseStream?.();v.removeAttribute('src');v.load();v.remove();
+ v.onerror=null;if(v.hd){v.hd.oncanplaythrough=v.hd.onprogress=null;v.hd.removeAttribute('src');v.hd.load();v.hd=null}
+ v.pause();v.releaseStream?.();v.removeAttribute('src');v.load();v.remove();
  item.btn.classList.remove('playing');item.btn.style.visibility='';item.fig.querySelector('.quality')?.remove();player.querySelector('.quality')?.remove();
 }
 const originalBase="https://github.com/thanhtamphann/thanhtamphann.github.io/releases/download/portfolio-media/";
@@ -534,7 +535,8 @@ function showPlayer(item){
  if(badge)player.append(badge);
  v.controls=true;v.tabIndex=0;v.muted=false;v.live=true;
  if(v.readyState&&v.currentTime>0)v.currentTime=0;
- v.play().catch(()=>{})
+ v.play().catch(()=>{});
+ upgrade(v,item)
 }
 player.querySelector('.dismiss').onclick=()=>player.close();
 player.onclick=e=>{if(e.target===player)player.close()};
@@ -552,23 +554,46 @@ function start(item,manual=false){
  v.poster=item.btn.firstChild.src;v.setAttribute('aria-label','Video '+(item.i+1));
  if(manual)player.append(v);
  else{item.fig.append(v);item.btn.classList.add('playing');v.tabIndex=-1}
+ wire(v,item);
+ const info=tracks[v.dataset.src];
+ if(info)streamFilm(v,info);
+ else{v.src=v.dataset.src;if(v.saved)v.currentTime=v.saved}
+ v.play().catch(()=>{});
+ if(manual)upgrade(v,item)
+}
+function wire(v,item){
  v.onended=()=>{if(active?.v===v){item.done=true;check()}};
  v.onplay=()=>{if(active?.v===v){item.done=false;v.live=true}};
  v.onpause=()=>{if(active?.v===v&&!v.ended&&document.visibilityState==='visible'&&!box.open)v.live=false};
- function fallback(){
-   if(active?.v!==v)return;
-   v.onerror=null;
-   v.saved=v.currentTime||v.saved;
-   const tag=document.createElement("span");tag.className="quality";tag.textContent="Preview";v.parentElement.append(tag);
-   const info=tracks[v.dataset.src];
-   if(info)streamFilm(v,info);
-   else{v.src=v.dataset.src;if(v.saved)v.currentTime=v.saved}
-   if(!document.hidden&&!box.open)v.play().catch(()=>{})
+}
+function upgrade(v,item){
+ if(v.hd||tracks[v.dataset.src]||navigator.connection?.saveData)return;
+ const hd=document.createElement('video');v.hd=hd;
+ hd.preload='auto';hd.playsInline=true;hd.muted=true;
+ let able=false;
+ function covered(){
+  const t=v.currentTime,b=hd.buffered,need=Math.min((hd.duration||0)-.1,t+6);
+  for(let k=0;k<b.length;k++)if(b.start(k)<=t+.1&&b.end(k)>=need)return true;
+  return false
  }
- v.onerror=fallback;
- v.src=originalBase+'film-'+String(item.i).padStart(2,'0')+'.mp4';
- if(v.saved)v.currentTime=v.saved;
- v.play().catch(()=>{});
+ function swap(){
+  if(!able||active?.v!==v||v.hd!==hd||!player.open||!player.contains(v)||!covered())return;
+  hd.oncanplaythrough=hd.onprogress=hd.onerror=null;
+  const playing=!v.paused&&!v.ended;
+  Object.assign(hd,{controls:v.controls,tabIndex:v.tabIndex,live:v.live,plays:v.plays,saved:v.saved});
+  hd.muted=v.muted;hd.volume=v.volume;hd.poster=v.poster;hd.dataset.src=v.dataset.src;
+  hd.setAttribute('aria-label',v.getAttribute('aria-label'));
+  hd.currentTime=v.currentTime;
+  wire(hd,item);
+  v.onended=v.onplay=v.onpause=v.onerror=null;v.hd=null;
+  v.replaceWith(hd);active.v=hd;
+  v.pause();v.removeAttribute('src');v.load();
+  if(playing)hd.play().catch(()=>{})
+ }
+ hd.oncanplaythrough=()=>{able=true;swap()};
+ hd.onprogress=swap;
+ hd.onerror=()=>{if(v.hd===hd){v.hd=null;hd.oncanplaythrough=hd.onprogress=null}};
+ hd.src=originalBase+'film-'+String(item.i).padStart(2,'0')+'.mp4'
 }
 function choose(){
  if(player.open||document.hidden||box.open||document.fullscreenElement||document.pictureInPictureElement)return;
