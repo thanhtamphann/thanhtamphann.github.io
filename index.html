@@ -520,7 +520,7 @@ function stop(){
  v.pause();v.releaseStream?.();v.removeAttribute('src');v.load();v.remove();
  item.btn.classList.remove('playing');item.btn.style.visibility='';item.fig.querySelector('.quality')?.remove();player.querySelector('.quality')?.remove();
 }
-const originalBase="https://github.com/thanhtamphann/thanhtamphann.github.io/releases/download/portfolio-media/";
+const originalBase="films/";
 function showPlayer(item){
  if(player.open)return;
  clearTimeout(timer);
