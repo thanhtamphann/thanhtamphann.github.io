@@ -27,6 +27,8 @@ export default {
 
     const cache = caches.default;
     let res = await cache.match(ranged());
+    // While the background fill is still writing, the cache can answer with an error: ignore it.
+    if (res && res.status !== 206 && res.status !== 200) res = null;
     if (!res) {
       const total = SIZES[url.pathname];
       if (total) {
