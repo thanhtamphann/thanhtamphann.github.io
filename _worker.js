@@ -3,8 +3,14 @@
 // 206 range answers, and seeking needs them everywhere. So video requests that carry a Range
 // header come through here (see _routes.json); everything else is served as the static site.
 //
-// The whole video is put in Cloudflare's cache of this data centre once; the cache then cuts
-// out each requested range by itself and answers 206.
+// The first request for a video in a data centre is answered straight from the static file
+// (only the asked bytes), while the whole file is put in that data centre's cache in the
+// background; later requests are cut out of the cache, which answers 206 by itself.
+
+// Byte size of every .mp4, keyed by path. Inside a worker the static files carry no
+// Content-Length, so deploy.sh writes the sizes here when it builds the site; without them
+// the first request waits until the whole file is in the cache.
+const SIZES = {};
 
 export default {
   async fetch(request, env, ctx) {
@@ -21,31 +27,41 @@ export default {
 
     const cache = caches.default;
     let res = await cache.match(ranged());
-    let state = 'HIT';
+    // While the background fill is still writing, the cache can answer with an error: ignore it.
+    if (res && res.status !== 206 && res.status !== 200) res = null;
     if (!res) {
-      state = 'MISS';
-      const full = await env.ASSETS.fetch(plain);
-      if (full.status !== 200) return full;
-      const headers = new Headers(full.headers);
-      headers.set('Cache-Control', 'public, max-age=86400');
-      headers.set('Accept-Ranges', 'bytes');
-      await cache.put(key, new Response(full.body, { status: 200, headers }));
+      const total = SIZES[url.pathname];
+      if (total) {
+        const full = await env.ASSETS.fetch(plain);
+        if (full.status !== 200) return full;
+        ctx.waitUntil(fill(env, plain, key, cache));
+        return slice(full, range, total, ctx);
+      }
+      await fill(env, plain, key, cache);
       res = await cache.match(ranged());
-      if (!res) return slice(await env.ASSETS.fetch(plain), range, ctx);
+      if (!res) return env.ASSETS.fetch(request);
     }
     res = new Response(res.body, res);
     res.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     res.headers.set('Accept-Ranges', 'bytes');
-    res.headers.set('X-Range-Cache', state);
+    res.headers.set('X-Range-Cache', 'HIT');
     return res;
   }
 };
 
-// Fallback when the cache is unavailable: stream only the asked bytes out of the whole file.
-function slice(full, range, ctx) {
-  const total = +full.headers.get('Content-Length');
+async function fill(env, plain, key, cache) {
+  const full = await env.ASSETS.fetch(plain);
+  if (full.status !== 200) return;
+  const headers = new Headers(full.headers);
+  headers.set('Cache-Control', 'public, max-age=86400');
+  headers.set('Accept-Ranges', 'bytes');
+  await cache.put(key, new Response(full.body, { status: 200, headers }));
+}
+
+// Stream only the asked bytes out of the whole file (first visit in a data centre).
+function slice(full, range, total, ctx) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-  if (full.status !== 200 || !full.body || !total || !m || (m[1] === '' && m[2] === '')) return full;
+  if (!full.body || !m || (m[1] === '' && m[2] === '')) return full;
   const start = m[1] === '' ? Math.max(0, total - +m[2]) : +m[1];
   const end = m[1] === '' || m[2] === '' ? total - 1 : Math.min(+m[2], total - 1);
   const headers = new Headers(full.headers);
@@ -56,7 +72,16 @@ function slice(full, range, ctx) {
     headers.set('Content-Range', 'bytes */' + total);
     return new Response(null, { status: 416, headers });
   }
+  headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('X-Range-Cache', 'MISS');
   const { readable, writable } = new FixedLengthStream(end - start + 1);
+  // The usual first request asks for everything from byte 0: pipe the file through untouched.
+  if (start === 0 && end === total - 1) {
+    ctx.waitUntil(full.body.pipeTo(writable).catch(() => {}));
+    return new Response(readable, { status: 206, headers });
+  }
   ctx.waitUntil((async () => {
     const reader = full.body.getReader(), writer = writable.getWriter();
     let pos = 0;
@@ -74,8 +99,5 @@ function slice(full, range, ctx) {
     }
     reader.cancel().catch(() => {});
   })());
-  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
-  headers.set('Content-Length', String(end - start + 1));
-  headers.set('X-Range-Cache', 'SLICE');
   return new Response(readable, { status: 206, headers });
 }
