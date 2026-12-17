@@ -7,6 +7,11 @@
 // (only the asked bytes), while the whole file is put in that data centre's cache in the
 // background; later requests are cut out of the cache, which answers 206 by itself.
 
+// Byte size of every .mp4, keyed by path. Inside a worker the static files carry no
+// Content-Length, so deploy.sh writes the sizes here when it builds the site; without them
+// the first request waits until the whole file is in the cache.
+const SIZES = {};
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -23,10 +28,16 @@ export default {
     const cache = caches.default;
     let res = await cache.match(ranged());
     if (!res) {
-      const full = await env.ASSETS.fetch(plain);
-      if (full.status !== 200) return full;
-      ctx.waitUntil(fill(env, plain, key, cache));
-      return slice(full, range, ctx);
+      const total = SIZES[url.pathname];
+      if (total) {
+        const full = await env.ASSETS.fetch(plain);
+        if (full.status !== 200) return full;
+        ctx.waitUntil(fill(env, plain, key, cache));
+        return slice(full, range, total, ctx);
+      }
+      await fill(env, plain, key, cache);
+      res = await cache.match(ranged());
+      if (!res) return env.ASSETS.fetch(request);
     }
     res = new Response(res.body, res);
     res.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
@@ -46,10 +57,9 @@ async function fill(env, plain, key, cache) {
 }
 
 // Stream only the asked bytes out of the whole file (first visit in a data centre).
-function slice(full, range, ctx) {
-  const total = +full.headers.get('Content-Length');
+function slice(full, range, total, ctx) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-  if (full.status !== 200 || !full.body || !total || !m || (m[1] === '' && m[2] === '')) return full;
+  if (!full.body || !m || (m[1] === '' && m[2] === '')) return full;
   const start = m[1] === '' ? Math.max(0, total - +m[2]) : +m[1];
   const end = m[1] === '' || m[2] === '' ? total - 1 : Math.min(+m[2], total - 1);
   const headers = new Headers(full.headers);
@@ -64,9 +74,12 @@ function slice(full, range, ctx) {
   headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
   headers.set('Content-Length', String(end - start + 1));
   headers.set('X-Range-Cache', 'MISS');
-  // The usual first request asks for everything from byte 0: pass the file through untouched.
-  if (start === 0 && end === total - 1) return new Response(full.body, { status: 206, headers });
   const { readable, writable } = new FixedLengthStream(end - start + 1);
+  // The usual first request asks for everything from byte 0: pipe the file through untouched.
+  if (start === 0 && end === total - 1) {
+    ctx.waitUntil(full.body.pipeTo(writable).catch(() => {}));
+    return new Response(readable, { status: 206, headers });
+  }
   ctx.waitUntil((async () => {
     const reader = full.body.getReader(), writer = writable.getWriter();
     let pos = 0;
