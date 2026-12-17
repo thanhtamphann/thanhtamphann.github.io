@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh Tam Phan | Marketing &amp; AI Creator</title>
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#303be3">
 <meta name="description" content="Short films, ads and visual campaigns by Thanh Tam Phan, a marketing and AI creator.">
 <style>
 :root{--ink:#211924;--blue:#303be3;--pink:#ff88c6;--light:#fff4f8}
@@ -559,7 +560,15 @@ function start(item,manual=false){
  if(info)streamFilm(v,info);
  else{v.src=v.dataset.src;if(v.saved)v.currentTime=v.saved}
  v.play().catch(()=>{});
- if(manual)upgrade(v,item)
+ if(manual)upgrade(v,item);
+ else v.addEventListener('loadedmetadata',()=>{if(active?.v===v&&sharper(v,item))upgrade(v,item)},{once:true})
+}
+// A tile shows the light preview first; when the screen draws it bigger than the preview's
+// own pixels and the original has more of them, load the original so the tile stays sharp.
+function sharper(v,item){
+ const [,w,h]=movies[item.i],preview=Math.max(v.videoWidth,v.videoHeight);
+ const shown=Math.max(v.clientWidth,v.clientHeight)*(window.devicePixelRatio||1);
+ return preview>0&&Math.max(w,h)>preview*1.1&&shown>preview*1.05&&!/2g|3g/.test(navigator.connection?.effectiveType||'')
 }
 function wire(v,item){
  v.onended=()=>{if(active?.v===v){item.done=true;check()}};
@@ -567,8 +576,8 @@ function wire(v,item){
  v.onpause=()=>{if(active?.v===v&&!v.ended&&document.visibilityState==='visible'&&!box.open)v.live=false};
 }
 function upgrade(v,item){
- if(v.hd||tracks[v.dataset.src]||navigator.connection?.saveData)return;
- const hd=document.createElement('video');v.hd=hd;
+ if(v.isHD||v.hd||tracks[v.dataset.src]||navigator.connection?.saveData)return;
+ const hd=document.createElement('video');v.hd=hd;hd.isHD=true;
  hd.preload='auto';hd.playsInline=true;hd.muted=true;
  let able=false;
  function covered(){
@@ -577,7 +586,7 @@ function upgrade(v,item){
   return false
  }
  function swap(){
-  if(!able||active?.v!==v||v.hd!==hd||!player.open||!player.contains(v)||!covered())return;
+  if(!able||active?.v!==v||v.hd!==hd||!v.isConnected||!covered())return;
   hd.oncanplaythrough=hd.onprogress=hd.onerror=null;
   const playing=!v.paused&&!v.ended;
   Object.assign(hd,{controls:v.controls,tabIndex:v.tabIndex,live:v.live,plays:v.plays,saved:v.saved});

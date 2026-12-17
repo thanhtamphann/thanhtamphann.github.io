@@ -1,0 +1,10 @@
+# Cloudflare Pages response headers (ignored by other hosts).
+# Media files keep their names, so browsers may reuse them for a day and refresh them in the background.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.m3u8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.*
+  Cache-Control: public, max-age=86400
