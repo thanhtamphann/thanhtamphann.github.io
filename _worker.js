@@ -3,8 +3,9 @@
 // 206 range answers, and seeking needs them everywhere. So video requests that carry a Range
 // header come through here (see _routes.json); everything else is served as the static site.
 //
-// The whole video is put in Cloudflare's cache of this data centre once; the cache then cuts
-// out each requested range by itself and answers 206.
+// The first request for a video in a data centre is answered straight from the static file
+// (only the asked bytes), while the whole file is put in that data centre's cache in the
+// background; later requests are cut out of the cache, which answers 206 by itself.
 
 export default {
   async fetch(request, env, ctx) {
@@ -21,27 +22,30 @@ export default {
 
     const cache = caches.default;
     let res = await cache.match(ranged());
-    let state = 'HIT';
     if (!res) {
-      state = 'MISS';
       const full = await env.ASSETS.fetch(plain);
       if (full.status !== 200) return full;
-      const headers = new Headers(full.headers);
-      headers.set('Cache-Control', 'public, max-age=86400');
-      headers.set('Accept-Ranges', 'bytes');
-      await cache.put(key, new Response(full.body, { status: 200, headers }));
-      res = await cache.match(ranged());
-      if (!res) return slice(await env.ASSETS.fetch(plain), range, ctx);
+      ctx.waitUntil(fill(env, plain, key, cache));
+      return slice(full, range, ctx);
     }
     res = new Response(res.body, res);
     res.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     res.headers.set('Accept-Ranges', 'bytes');
-    res.headers.set('X-Range-Cache', state);
+    res.headers.set('X-Range-Cache', 'HIT');
     return res;
   }
 };
 
-// Fallback when the cache is unavailable: stream only the asked bytes out of the whole file.
+async function fill(env, plain, key, cache) {
+  const full = await env.ASSETS.fetch(plain);
+  if (full.status !== 200) return;
+  const headers = new Headers(full.headers);
+  headers.set('Cache-Control', 'public, max-age=86400');
+  headers.set('Accept-Ranges', 'bytes');
+  await cache.put(key, new Response(full.body, { status: 200, headers }));
+}
+
+// Stream only the asked bytes out of the whole file (first visit in a data centre).
 function slice(full, range, ctx) {
   const total = +full.headers.get('Content-Length');
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
@@ -56,6 +60,12 @@ function slice(full, range, ctx) {
     headers.set('Content-Range', 'bytes */' + total);
     return new Response(null, { status: 416, headers });
   }
+  headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('X-Range-Cache', 'MISS');
+  // The usual first request asks for everything from byte 0: pass the file through untouched.
+  if (start === 0 && end === total - 1) return new Response(full.body, { status: 206, headers });
   const { readable, writable } = new FixedLengthStream(end - start + 1);
   ctx.waitUntil((async () => {
     const reader = full.body.getReader(), writer = writable.getWriter();
@@ -74,8 +84,5 @@ function slice(full, range, ctx) {
     }
     reader.cancel().catch(() => {});
   })());
-  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
-  headers.set('Content-Length', String(end - start + 1));
-  headers.set('X-Range-Cache', 'SLICE');
   return new Response(readable, { status: 206, headers });
 }
