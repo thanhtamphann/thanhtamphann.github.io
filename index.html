@@ -85,7 +85,7 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 .skills div{border-left:3px solid var(--pink);padding-left:14px}
 .skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
-.tools{display:grid;grid-template-columns:repeat(9,1fr);gap:9px}
+.tools{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}
 .tool{font-size:14px;font-weight:700;letter-spacing:-.03em;padding:12px 0;display:grid;justify-items:center;gap:8px;border:1px solid #e2c5d4;border-radius:16px;background:white}
 .tool i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;font:bold 20px Arial}
 .tool img{width:34px;height:34px;object-fit:contain}
@@ -111,9 +111,8 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .pipeline .publish{background:var(--blue);color:white;border-color:var(--blue)}
 .platforms{display:flex;gap:5px;align-items:center;height:32px}
 .platforms svg{width:30px;height:30px;padding:4px;background:white;border-radius:50%}
-@media(max-width:900px){.tools{grid-template-columns:repeat(3,1fr)}.tool{display:flex;justify-content:center;align-items:center}}
-@media(max-width:510px){.tool{display:grid;font-size:13px}.tools{gap:5px}}
-@media(max-width:350px){.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.tools{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:510px){.tools{grid-template-columns:repeat(2,1fr);gap:5px}.tool{display:flex;justify-content:center;align-items:center;font-size:13px}}
 .profile{display:flex;flex-direction:column;gap:17px}
 .education{display:flex;flex-direction:column;flex:1}
 .education b{display:flex;align-items:center;gap:10px;border-left:3px solid var(--pink);padding:4px 0 4px 14px;font-size:18px;letter-spacing:-.035em}
@@ -122,6 +121,7 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .education dt{font:bold 13px/1.2 Arial,sans-serif;letter-spacing:.05em}
 .education dd{font:bold 25px/1.1 Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:0;color:var(--blue)}
 .education dd span{font-size:14px;letter-spacing:-.02em;color:#635262}
+.education dl .wide{grid-column:1/-1;padding:0 8px}
 @media(min-width:701px) and (max-width:1150px){
 .profile{display:grid;grid-template-columns:26% 1fr;align-items:center}
 .education{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;column-gap:14px}
@@ -279,7 +279,8 @@ figure video{object-fit:contain}
 <div class="education"><h3>Education</h3>
 <b>Academy of Finance</b>
 <dl><div><dt aria-label="Graduation GPA">GPA</dt><dd>3.43 <span>/ 4.00</span></dd></div>
-<div><dt>IELTS</dt><dd>7.0</dd></div></dl></div></div>
+<div><dt>IELTS</dt><dd>7.0</dd></div>
+<div class="wide"><dt>SCHOLARSHIP</dt><dd>3&times; <span>Academic Excellence Scholarship</span></dd></div></dl></div></div>
 <div><h3>Skills</h3>
 <div class="skills">
 <div><b>AI Filmmaking</b><ul><li>Workflow Automation</li><li>Character Design</li><li>Video Production</li></ul></div>
@@ -293,6 +294,7 @@ figure video{object-fit:contain}
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/google-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#3157d9">V3</i>Veo 3</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" onerror="this.hidden=true"><i aria-hidden="true" style="background:#242024">H</i>Higgsfield</div>
 <div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="-5.5 -5.5 35 35"><rect x="-5.5" y="-5.5" width="35" height="35" rx="10" fill="#10a37f"/><path fill="white" fill-rule="evenodd" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg>ChatGPT</div>
+<div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="-5.5 -5.5 35 35"><rect x="-5.5" y="-5.5" width="35" height="35" rx="10" fill="#101014"/><path fill="white" fill-rule="evenodd" d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>Grok</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
 <div class="tool"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0065a9" d="M23 2L1 22v3l3 2L30 8V5Z"/><path fill="#007acc" d="M23 30L1 10V7l3-2 26 19v3Z"/><path fill="#149cea" d="M23 2l7 3v22l-7 3Z"/></svg>VS Code</div>
 <div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><defs><linearGradient id="canva" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00e5cf"/><stop offset=".48" stop-color="#0a9bea"/><stop offset="1" stop-color="#9024fa"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#canva)"/><path fill="white" d="M24 14c-3 2-3-1-2-3 1-4-2-4-5-1-5 5-8 17 0 17 4 0 7-5 8-5 2 0-2 7-9 7C2 29 10 6 22 6c5 0 5 5 2 8Z"/></svg>Canva</div>
