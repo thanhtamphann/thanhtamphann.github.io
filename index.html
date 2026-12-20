@@ -35,7 +35,7 @@ h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.07em;margin:0}
 .rail button:hover img{transform:scale(1.035)}
 .move{position:absolute;top:46%;background:white;border-radius:50%;width:42px;height:42px;border:1px solid;font-size:24px;box-shadow:2px 2px}.left{left:2%}.right{right:2%}
 aside{padding:60px 0;display:flex;align-items:center;justify-content:space-around;gap:35px}aside p{margin:0;font-size:19px;max-width:530px}
-.end{background:#ffa6d3;margin-top:56px}footer{border:0;justify-content:space-between}footer .links{display:flex;gap:1.2em}
+.end{background:#ffa6d3;margin-top:56px}footer{border:0;justify-content:space-between}
 dialog{background:transparent;border:0;padding:0;width:min(95vw,1180px);color:white}dialog::backdrop{background:#120b16ed}dialog img{width:100%;max-height:78vh;object-fit:contain}dialog .line{padding:10px}dialog button{font-size:26px;padding:6px 15px}
 @media(max-width:760px){
 nav,footer{gap:10px;font-size:13px}.pill{padding:10px 14px}header{display:block;padding:27px 0 36px}h1{white-space:normal;font-size:15vw;margin:12px 0 20px}h1 br{display:none}header figure{margin:26px auto 0;width:97%;padding:6px;border-radius:18px}header p{font-size:15px;margin-bottom:12px}header a.pill{display:none}small,figcaption{font-size:10px}header figcaption{padding:10px 6px 4px}
@@ -60,20 +60,21 @@ header>div{min-width:0}
 header small{font:700 clamp(17px,1.75vw,25px) Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
 header p{margin-bottom:15px}
 #contact{font:15px Arial,sans-serif;max-width:420px;margin:0 0 22px}
-#contact a{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:6px;padding:10px 0;border-top:1px solid #e8c8d7;min-height:42px}
+#contact :is(a,.addr){display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:6px;padding:10px 0;border-top:1px solid #e8c8d7;min-height:42px}
 #contact b{color:var(--blue);font-size:14px}
 #contact span{overflow-wrap:anywhere}
 #contact a:after{content:"↗";color:#bb195f;font-size:18px;font-weight:bold}
 #contact a:hover span,#contact a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+
 #contact .quick{display:flex;gap:12px;border-top:1px solid #e8c8d7;padding-top:14px}
 #contact .quick a{display:grid;place-items:center;grid-template-columns:1fr;border:0;padding:0;width:46px;height:46px;border-radius:50%;background:#17965e}
 #contact .quick a:nth-child(2){background:#0567ea}
 #contact .quick a:last-child{background:#209dd9}
 #contact .quick a:after{content:none}
 #contact .quick a:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:900px){#contact{font-size:14px}#contact a{grid-template-columns:70px 1fr auto}}
-@media(max-width:760px){header{padding:24px 0 32px}#contact{max-width:none}#contact a{min-height:44px}}
-@media(max-width:400px){#contact{font-size:13px}#contact a{grid-template-columns:64px 1fr auto;gap:4px}#contact b{font-size:13px}}
+@media(max-width:900px){#contact{font-size:14px}#contact :is(a,.addr){grid-template-columns:70px 1fr auto}}
+@media(max-width:760px){header{padding:24px 0 32px}#contact{max-width:none}#contact :is(a,.addr){min-height:44px}}
+@media(max-width:400px){#contact{font-size:13px}#contact :is(a,.addr){grid-template-columns:64px 1fr auto;gap:4px}#contact b{font-size:13px}}
 nav a{white-space:nowrap}
 #contact,#intro,#about{scroll-margin-top:16px}
 header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none;font-weight:bold;line-height:1.2;margin:0 0 24px}
@@ -282,8 +283,8 @@ figure video{object-fit:contain}
 <h1><span class="wob">Thanh</span> <span class="wob" style="--d:.14s"><span>Tam<svg viewBox="0 0 260 24"><path d="M5 18 Q120 -4 253 12 Q175 11 77 21" fill="none" stroke="#ff539f" stroke-width="6" stroke-linecap="round"/></svg></span></span><br> <span class="wob" style="--d:.28s">Phan</span></h1>
 <p class="hook"><span class="wob" style="--d:.9s">I</span> <span class="wob" style="--d:1s">turn</span> <em class="wob q" style="--d:1.12s">&ldquo;what if?&rdquo;</em> <span class="wob" style="--d:1.5s">into</span> <em class="wob play" style="--d:1.62s">&ldquo;hit play.&rdquo;</em></p>
 <address id="contact" aria-label="Contact Thanh Tam Phan">
-<a href="https://www.linkedin.com/in/thanhtamphann/" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>linkedin.com/in/thanhtamphann</span></a>
 <a href="mailto:thanhtamphannforwork@gmail.com"><b>Email</b><span>thanhtamphannforwork@gmail.com</span></a>
+<div class="addr"><b>Address</b><span>Hanoi, Vietnam</span></div>
 <div class="quick">
 <a href="tel:+84971755115" aria-label="Call" title="Call"><svg aria-hidden="true" width="25" viewBox="0 0 24 24"><path fill="white" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg></a>
 <a href="https://zalo.me/0971755115" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><svg aria-hidden="true" width="40" viewBox="0 0 24 24"><path fill="white" d="M12 2C-1 2-1 14 4 17L2 21l6-2C25 23 28 2 12 2Z"/><text x="12" y="13.6" text-anchor="middle" fill="#0567ea" style="font:bold 8px Arial;letter-spacing:-.4px">Zalo</text></svg></a>
@@ -342,7 +343,7 @@ figure video{object-fit:contain}
 <div class="jump" aria-label="Browse work"><button class="reset" aria-label="Restore featured trio" aria-controls="featured">Back to picks</button><a href="#ads">Product Ads</a><a href="#creative">Creative</a><a href="#films">Films</a><a href="#photos">Images</a></div></section>
 <main></main><section class="line" id="photos"><h2>Images</h2><button class="pill" id="motion">Pause images</button></section>
 
-<footer><span class="links"><a href="https://www.linkedin.com/in/thanhtamphann/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a><a href="https://github.com/thanhtamphann">GitHub &#8599;</a></span><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
+<footer><a href="https://github.com/thanhtamphann">GitHub &#8599;</a><span>© 2026 Thanh Tam Phan</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Image viewer"><div class="line"><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button><button aria-label="Close">×</button></div><img alt=""></dialog>
 <dialog id="player" aria-label="Video player"><button type="button" class="dismiss" aria-label="Close video" autofocus>&#215;</button></dialog>
 <script>
