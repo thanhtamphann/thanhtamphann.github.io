@@ -78,6 +78,16 @@ nav a{white-space:nowrap}
 #contact,#intro,#about{scroll-margin-top:16px}
 header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none;font-weight:bold;line-height:1.2;margin:0 0 24px}
 .hook em{font-family:Georgia,serif;color:#b51963}
+.wob{display:inline-block;transform-origin:50% 85%}
+@media(prefers-reduced-motion:no-preference){
+h1 .wob{animation:jelly 4.5s var(--d,0s) infinite both}
+.hook .wob{animation:hop 4.5s var(--d,0s) infinite both}
+.hook .q{animation-name:huh}.hook .play{animation-name:pop;transform-origin:0 70%}
+@keyframes jelly{0%,16%,100%{transform:none}3%{transform:scale(1.15,.84)}6%{transform:translateY(-7%) scale(.9,1.12) rotate(-3deg)}9%{transform:scale(1.07,.93) rotate(2deg)}12%{transform:scale(.97,1.03) rotate(-1deg)}}
+@keyframes hop{0%,12%,100%{transform:none}4%{transform:translateY(-35%) rotate(-6deg)}8%{transform:scale(1.12,.88)}}
+@keyframes huh{0%,19%,100%{transform:none}3%{transform:rotate(-9deg)}6%{transform:rotate(8deg)}9%{transform:rotate(-6deg) translateY(-8%)}12%{transform:rotate(4deg)}15%{transform:rotate(-2deg)}}
+@keyframes pop{0%,16%,100%{transform:none}4%{transform:scale(1.2) rotate(-4deg)}8%{transform:scale(.9) rotate(2deg)}12%{transform:scale(1.07)}}
+}
 #about{border-top:1.5px solid;padding:34px 0 42px;display:grid;grid-template-columns:26% minmax(0,1fr);gap:28px clamp(28px,3vw,48px)}
 #about h2{font-size:clamp(40px,3.75vw,55px);line-height:1.05;letter-spacing:-.06em}
 #about h3{font-size:21px;letter-spacing:-.045em;margin:0 0 12px;color:var(--blue)}
@@ -85,7 +95,8 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 .skills div{border-left:3px solid var(--pink);padding-left:14px}
 .skills b{display:block;font-size:17px;letter-spacing:-.04em;margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
-.tools{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}
+.tools{--n:11;--g:9px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
+.tools>.tool{flex:0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n));min-width:0}
 .tool{font-size:14px;font-weight:700;letter-spacing:-.03em;padding:12px 0;display:grid;justify-items:center;gap:8px;border:1px solid #e2c5d4;border-radius:16px;background:white}
 .tool i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;font:bold 20px Arial}
 .tool img{width:34px;height:34px;object-fit:contain}
@@ -96,7 +107,7 @@ header .hook{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;max-width:none
 nav{justify-content:space-between;gap:0;font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
 nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .skills{grid-template-columns:1fr;gap:18px}.skills li{display:inline}.skills li+li:before{content:" / ";color:#b51963}
-.tools{grid-template-columns:repeat(3,1fr)}footer{flex-wrap:wrap;font-size:12px}
+footer{flex-wrap:wrap;font-size:12px}
 }
 #about .workflow{grid-column:1/-1;border-top:1px solid #e2c5d4;padding-top:24px;margin-top:6px}
 .flowhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -111,8 +122,9 @@ nav a:first-child{font-size:5vw;margin:0}nav .pill{padding:7px 9px}
 .pipeline .publish{background:var(--blue);color:white;border-color:var(--blue)}
 .platforms{display:flex;gap:5px;align-items:center;height:32px}
 .platforms svg{width:30px;height:30px;padding:4px;background:white;border-radius:50%}
-@media(max-width:900px){.tools{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:510px){.tools{grid-template-columns:repeat(2,1fr);gap:5px}.tool{display:flex;justify-content:center;align-items:center;font-size:13px}}
+@media(max-width:1150px){.tools{--n:6}}
+@media(max-width:900px){.tools{--n:4}.tool{display:flex;justify-content:center;align-items:center}}
+@media(max-width:510px){.tools{--n:3;--g:5px}.tool{display:grid;font-size:13px}}
 .profile{display:flex;flex-direction:column;gap:17px}
 .me{display:flex;align-items:center;gap:clamp(10px,1vw,14px)}
 .face{flex:none;width:clamp(62px,5.6vw,96px);height:auto;border-radius:30%;border:2px solid var(--pink);background:white}
@@ -267,8 +279,8 @@ figure video{object-fit:contain}
 </style>
 <nav id="top"><a href="#top" aria-label="Home">TTP&#10035;</a><a href="#intro">Introduction</a><a href="#contact">Contact</a><a href="#about">About Me</a><a href="#work" class="pill">My Work</a></nav>
 <header id="intro"><div><small><span class="star">✳</span> Marketing &amp; AI Creator</small>
-<h1>Thanh <span>Tam<svg viewBox="0 0 260 24"><path d="M5 18 Q120 -4 253 12 Q175 11 77 21" fill="none" stroke="#ff539f" stroke-width="6" stroke-linecap="round"/></svg></span><br> Phan</h1>
-<p class="hook">I turn <em>&ldquo;what if?&rdquo;</em> into <em>&ldquo;hit play.&rdquo;</em></p>
+<h1><span class="wob">Thanh</span> <span class="wob" style="--d:.14s"><span>Tam<svg viewBox="0 0 260 24"><path d="M5 18 Q120 -4 253 12 Q175 11 77 21" fill="none" stroke="#ff539f" stroke-width="6" stroke-linecap="round"/></svg></span></span><br> <span class="wob" style="--d:.28s">Phan</span></h1>
+<p class="hook"><span class="wob" style="--d:.9s">I</span> <span class="wob" style="--d:1s">turn</span> <em class="wob q" style="--d:1.12s">&ldquo;what if?&rdquo;</em> <span class="wob" style="--d:1.5s">into</span> <em class="wob play" style="--d:1.62s">&ldquo;hit play.&rdquo;</em></p>
 <address id="contact" aria-label="Contact Thanh Tam Phan">
 <a href="mailto:thanhtamphannforwork@gmail.com"><b>Email</b><span>thanhtamphannforwork@gmail.com</span></a>
 <div class="quick">
@@ -297,6 +309,7 @@ figure video{object-fit:contain}
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/kling-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#121212">K</i>Kling</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/google-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#3157d9">V3</i>Veo 3</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" onerror="this.hidden=true"><i aria-hidden="true" style="background:#242024">H</i>Higgsfield</div>
+<div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path fill="#101014" d="M22.369 17.676c-1.387 1.259-3.17 2.378-5.332 3.417.044.03.086.057.13.083l.018.01.019.012c.216.123.42.184.641.184.222 0 .426-.061.642-.184l.018-.011.019-.011c.14-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.304-.174.612-.266.949-.266.337 0 .645.092.949.266l.023.014c.188.109.334.219.602.442l.178.148c.221.184.346.278.483.36l.028.017.018.01c.21.12.407.181.62.185h.022a.31.31 0 110 .618c-.337 0-.645-.092-.95-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.02-.014a5.356 5.356 0 01-.49-.377l-.159-.132a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.641.184l-.02.011-.018.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.95.266c-.337 0-.644-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.026-.017a4.881 4.881 0 01-.425-.325.308.308 0 01-.12-.1l-.098-.081a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.642.184l-.018.011-.019.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.023.014-.022.014-.09.054A1.868 1.868 0 0112 22c-.337 0-.645-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.021-.014a5.356 5.356 0 01-.49-.377l-.158-.132a3.836 3.836 0 00-.483-.36l-.028-.017-.018-.01a1.256 1.256 0 00-.642-.185c-.221 0-.425.061-.641.184l-.019.011-.018.011c-.141.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.511.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.986.264c-.746-.09-1.319-.38-1.89-.866l-.035-.03c-.047-.041-.118-.106-.192-.174l-.196-.181-.107-.1-.011-.01a1.531 1.531 0 00-.336-.253.313.313 0 00-.095-.03h-.005c-.119.022-.238.059-.361.11a.308.308 0 01-.077.061l-.008.005a.309.309 0 01-.126.034 5.66 5.66 0 00-.774.518l-.416.324-.055.043a6.542 6.542 0 01-.324.236c-.305.207-.552.315-.8.315a.31.31 0 01-.01-.618h.01c.09 0 .235-.062.438-.198l.04-.027c.077-.054.163-.117.27-.199l.385-.301.06-.047c.268-.206.506-.373.73-.505l-.633-1.21a.309.309 0 01.254-.451l20.287-1.305a.309.309 0 01.228.537zM3.653 2.026C6.073 3.06 8.69 4.941 10.8 7.258c2.46 2.7 4.109 5.828 4.637 9.149a.31.31 0 01-.421.335c-2.348-.945-4.54-1.258-6.59-1.02-1.739.2-3.337.792-4.816 1.703-.294.182-.62-.182-.405-.454 1.856-2.355 2.581-4.99 2.343-7.794-.195-2.292-1.031-4.61-2.284-6.709a.31.31 0 01.388-.442zM10.04 4.45c1.778.543 3.892 2.102 5.782 4.243 1.984 2.248 3.552 4.934 4.347 7.582a.31.31 0 01-.401.38l-.022-.01-.386-.154a10.594 10.594 0 00-.291-.112l-.016-.006c-.68-.247-1.199-.291-1.944-.101a.31.31 0 01-.375-.218C15.378 11.123 13.073 7.276 9.775 5c-.291-.201-.072-.653.266-.55z"/></svg>Midjourney</div>
 <div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="-5.5 -5.5 35 35"><rect x="-5.5" y="-5.5" width="35" height="35" rx="10" fill="#10a37f"/><path fill="white" fill-rule="evenodd" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg>ChatGPT</div>
 <div class="tool"><svg aria-hidden="true" width="34" height="34" viewBox="-5.5 -5.5 35 35"><rect x="-5.5" y="-5.5" width="35" height="35" rx="10" fill="#101014"/><path fill="white" fill-rule="evenodd" d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>Grok</div>
 <div class="tool"><img referrerpolicy="no-referrer" alt="" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" onerror="this.hidden=true"><i aria-hidden="true" style="background:#cc623b">C</i>Claude</div>
